@@ -3225,6 +3225,105 @@ document.getElementById('productReviewForm').addEventListener('submit',event=>{
 });
 </script>
 
+
+<!-- Fenêtre de proposition de mise à jour K-Electro 224 -->
+<div id="keUpdateOverlay" class="ke-update-overlay" hidden>
+  <section class="ke-update-dialog" role="dialog" aria-modal="true" aria-labelledby="keUpdateTitle" aria-describedby="keUpdateText">
+    <div class="ke-update-mark" aria-hidden="true">↻</div>
+    <p class="ke-update-eyebrow">K-ELECTRO 224</p>
+    <h2 id="keUpdateTitle">Nouvelle mise à jour disponible</h2>
+    <p id="keUpdateText">Une nouvelle version de votre boutique est disponible. Appliquez-la pour recharger le site et profiter de la dernière version.</p>
+    <div class="ke-update-actions">
+      <button type="button" id="keUpdateCancel" class="ke-update-cancel">Annuler</button>
+      <button type="button" id="keUpdateApply" class="ke-update-apply">Appliquer</button>
+    </div>
+    <p class="ke-update-note">La mise à jour ne supprime pas vos informations enregistrées dans ce navigateur.</p>
+  </section>
+</div>
+<style id="ke-update-popup-style">
+.ke-update-overlay {
+  position:fixed; inset:0; z-index:99999; display:flex;
+  align-items:center; justify-content:center; padding:18px;
+  background:rgba(5,20,42,.68); backdrop-filter:blur(5px);
+}
+.ke-update-overlay[hidden] { display:none !important; }
+.ke-update-dialog {
+  width:min(100%,440px); padding:30px 26px 22px; border-radius:22px;
+  background:#fff; color:#152238; text-align:center;
+  box-shadow:0 24px 80px rgba(0,0,0,.28);
+  font-family:Arial,Helvetica,sans-serif;
+  animation:keUpdateIn .22s ease-out;
+}
+.ke-update-mark {
+  width:58px; height:58px; margin:0 auto 14px; border-radius:18px;
+  display:grid; place-items:center; color:#fff; font-size:34px; font-weight:700;
+  background:linear-gradient(135deg,#0756b5,#1685e8);
+}
+.ke-update-eyebrow { margin:0 0 8px; color:#0756b5; font-size:11px; font-weight:800; letter-spacing:2px; }
+.ke-update-dialog h2 { margin:0 0 12px; color:#12345a; font-size:23px; line-height:1.2; }
+.ke-update-dialog p { line-height:1.55; }
+#keUpdateText { margin:0 auto 22px; color:#5f6d7d; font-size:14px; }
+.ke-update-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ke-update-actions button {
+  min-height:48px; border:0; border-radius:12px; padding:12px 16px;
+  font-size:15px; font-weight:700; cursor:pointer;
+}
+.ke-update-cancel { color:#31506f; background:#edf2f8; }
+.ke-update-apply { color:#fff; background:linear-gradient(120deg,#0756b5,#0875df); }
+.ke-update-actions button:focus-visible { outline:3px solid #f0b429; outline-offset:3px; }
+.ke-update-note { margin:15px 0 0; color:#8491a0; font-size:11px; }
+@keyframes keUpdateIn { from { opacity:0; transform:translateY(10px) scale(.98); } to { opacity:1; transform:none; } }
+@media(max-width:420px) {
+  .ke-update-dialog { padding:25px 18px 19px; border-radius:18px; }
+  .ke-update-dialog h2 { font-size:21px; }
+}
+</style>
+<script id="ke-update-popup-script">
+(function () {
+  const VERSION = "2026.11.29.1";
+  const KEY = "kelectro224_applied_update";
+  const overlay = document.getElementById("keUpdateOverlay");
+  const cancel = document.getElementById("keUpdateCancel");
+  const apply = document.getElementById("keUpdateApply");
+  if (!overlay || !cancel || !apply) return;
+
+  function closeUpdate() {
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+  }
+  function showUpdate() {
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    cancel.focus();
+  }
+  cancel.addEventListener("click", closeUpdate);
+  overlay.addEventListener("click", function (event) {
+    if (event.target === overlay) closeUpdate();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !overlay.hidden) closeUpdate();
+  });
+  apply.addEventListener("click", function () {
+    try { localStorage.setItem(KEY, VERSION); } catch (error) {}
+    apply.disabled = true;
+    apply.textContent = "Application...";
+    const next = new URL(window.location.href);
+    next.searchParams.set("ke-update", VERSION);
+    window.location.replace(next.toString());
+  });
+
+  let alreadyApplied = "";
+  try { alreadyApplied = localStorage.getItem(KEY) || ""; } catch (error) {}
+  if (alreadyApplied !== VERSION) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showUpdate, { once:true });
+    } else {
+      showUpdate();
+    }
+  }
+})();
+</script>
+
 </body></html>
 <style>
 
