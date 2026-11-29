@@ -1205,6 +1205,7 @@ img,svg,video,canvas{max-width:100%}
 <a href="#catalogue" data-navcat="Ordinateurs">Ordinateurs</a>
 <a href="#catalogue" data-navcat="Accessoires">Accessoires</a>
 <a href="#contact">Contact</a>
+<a href="#boite-avis" id="keFeedbackInboxNav">Boîte de réception</a>
 </nav>
 <div class="header-language" id="headerLanguage" title="Choisir la langue du site">
   <button type="button" id="languageToggle" aria-label="Choisir la langue" aria-expanded="false" aria-controls="languageMenu">
@@ -3324,6 +3325,149 @@ document.getElementById('productReviewForm').addEventListener('submit',event=>{
 })();
 </script>
 
+
+
+
+
+<style id="ke-feedback-style">
+#keFeedbackFab{position:fixed;right:22px;bottom:22px;z-index:99990;width:58px;height:58px;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:linear-gradient(145deg,#f04444,#c91525);color:#fff;box-shadow:0 8px 24px rgba(201,21,37,.34);cursor:pointer;transition:transform .2s,box-shadow .2s}
+#keFeedbackFab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 30px rgba(201,21,37,.42)}
+#keFeedbackFab .ke-fab-icon{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:transparent;font-size:25px}
+#keFeedbackFab .ke-fab-label{position:absolute;right:64px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#c91525;color:#fff;padding:7px 10px;border-radius:6px 3px 3px 6px;font:700 11px Arial,sans-serif;box-shadow:0 4px 12px rgba(201,21,37,.2);animation:keFeedbackLabelPulse 10s infinite}
+#keFeedbackFab .ke-fab-label:after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:6px solid #c91525}
+@keyframes keFeedbackLabelPulse{0%,3%,100%{opacity:1;visibility:visible}4%,95%{opacity:0;visibility:hidden}96%,99%{opacity:1;visibility:visible}}
+#keFeedbackOverlay[hidden],#keInboxOverlay[hidden]{display:none!important}
+#keFeedbackOverlay,#keInboxOverlay{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,24,45,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.ke-feedback-dialog{position:relative;width:min(100%,510px);max-height:min(90vh,760px);overflow:auto;background:#fff;border-radius:22px;padding:30px;color:#172b45;box-shadow:0 24px 80px rgba(0,0,0,.28);font-family:Arial,Helvetica,sans-serif;animation:keFeedbackIn .25s ease-out}
+.ke-feedback-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eaf3ff;color:#0756b5;font-size:23px;font-weight:900;margin-bottom:17px}
+.ke-feedback-kicker{margin:0 0 8px;color:#0756b5;font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.ke-feedback-dialog h2{margin:0 0 10px;font-size:25px;line-height:1.2;color:#102b4b}
+.ke-feedback-intro{margin:0 0 22px;color:#64748b;font-size:14px;line-height:1.6}
+.ke-feedback-field{display:block;margin:0 0 15px}
+.ke-feedback-field span{display:block;margin:0 0 7px;font-size:13px;font-weight:750;color:#263d59}
+.ke-feedback-field select,.ke-feedback-field textarea,.ke-feedback-field input{width:100%;box-sizing:border-box;border:1px solid #d8e1ec;border-radius:12px;background:#fbfdff;padding:12px 13px;color:#172b45;font:inherit;font-size:14px;outline:none}
+.ke-feedback-field select:focus,.ke-feedback-field textarea:focus,.ke-feedback-field input:focus{border-color:#1674d1;box-shadow:0 0 0 3px rgba(7,86,181,.12)}
+.ke-feedback-field textarea{min-height:118px;resize:vertical;line-height:1.5}
+.ke-feedback-actions{display:flex;gap:10px;margin-top:19px}
+.ke-feedback-actions button{min-height:47px;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+#keFeedbackCancel{background:#eef2f7;color:#40536b;flex:1}
+#keFeedbackSend{background:linear-gradient(120deg,#0756b5,#0875df);color:#fff;flex:1.35}
+.ke-feedback-whatsapp{display:block;width:100%;margin-top:10px;min-height:45px;border:1px solid #b8d7c4;border-radius:12px;background:#f0faf3;color:#176b3a;font:700 14px Arial,sans-serif;cursor:pointer}
+.ke-feedback-privacy{margin:14px 0 0;color:#8794a5;font-size:11px;line-height:1.5;text-align:center}
+.ke-feedback-close{position:absolute;right:15px;top:14px;width:36px;height:36px;border:0;border-radius:50%;background:#f1f5f9;color:#52657c;font-size:22px;cursor:pointer}
+.ke-inbox-list{display:grid;gap:10px;margin-top:16px}
+.ke-inbox-item{border:1px solid #e0e8f1;border-radius:13px;padding:13px;background:#fbfdff}
+.ke-inbox-item strong{color:#12365d}.ke-inbox-item p{margin:8px 0;color:#40536b;white-space:pre-wrap;overflow-wrap:anywhere}
+.ke-inbox-empty{padding:22px;border:1px dashed #cbd7e5;border-radius:13px;color:#718096;text-align:center}
+@keyframes keFeedbackIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:480px){#keFeedbackFab{right:14px;bottom:14px;width:52px;height:52px}#keFeedbackFab .ke-fab-label{right:58px;padding:6px 8px;font-size:10px}.ke-feedback-dialog{padding:25px 19px 20px;border-radius:19px}.ke-feedback-dialog h2{font-size:22px}.ke-feedback-actions{flex-direction:column-reverse}}
+@media(prefers-reduced-motion:reduce){.ke-feedback-dialog{animation:none}}
+</style>
+
+<button type="button" id="keFeedbackFab" aria-haspopup="dialog" aria-controls="keFeedbackOverlay">
+  <span class="ke-fab-icon" aria-hidden="true">✎</span>
+  <span class="ke-fab-label">Donner votre avis</span>
+</button>
+
+<div id="keFeedbackOverlay" hidden>
+  <section class="ke-feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="keFeedbackTitle" aria-describedby="keFeedbackIntro">
+    <button type="button" class="ke-feedback-close" id="keFeedbackClose" aria-label="Fermer">×</button>
+    <div class="ke-feedback-mark" aria-hidden="true">K</div>
+    <p class="ke-feedback-kicker">Votre expérience compte</p>
+    <h2 id="keFeedbackTitle">Aidez-nous à améliorer K-Electro 224</h2>
+    <p class="ke-feedback-intro" id="keFeedbackIntro">Votre avis nous aidera à rendre la boutique plus simple, plus pratique et plus agréable.</p>
+    <form id="keFeedbackForm">
+      <label class="ke-feedback-field"><span>Votre nom (facultatif)</span><input id="keFeedbackName" maxlength="80" placeholder="Votre nom"></label>
+      <label class="ke-feedback-field"><span>Comment évaluez-vous votre expérience ?</span>
+        <select id="keFeedbackRating" required>
+          <option value="">Choisir une appréciation</option><option>Très bonne</option><option>Bonne</option><option>Moyenne</option><option>À améliorer</option>
+        </select>
+      </label>
+      <label class="ke-feedback-field"><span>Vos suggestions ou critiques</span>
+        <textarea id="keFeedbackMessage" required maxlength="1500" placeholder="Qu'avez-vous aimé ? Que pouvons-nous améliorer ? Avez-vous rencontré un problème ?"></textarea>
+      </label>
+      <div class="ke-feedback-actions">
+        <button type="button" id="keFeedbackCancel">Annuler</button>
+        <button type="submit" id="keFeedbackSend">Envoyer mon avis</button>
+      </div>
+      <button type="button" class="ke-feedback-whatsapp" id="keFeedbackWhatsApp">Envoyer aussi par WhatsApp</button>
+    </form>
+    <p class="ke-feedback-privacy">Merci pour votre contribution. Vous pouvez transmettre votre avis sur le site ou directement par WhatsApp.</p>
+  </section>
+</div>
+
+<div id="keInboxOverlay" hidden>
+  <section class="ke-feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="keInboxTitle">
+    <button type="button" class="ke-feedback-close" id="keInboxClose" aria-label="Fermer">×</button>
+    <p class="ke-feedback-kicker">Administration</p>
+    <h2 id="keInboxTitle">Boîte de réception des avis</h2>
+    <p class="ke-feedback-intro">Cette interface est prête à recevoir les avis une fois l'authentification administrateur et la base de données activées.</p>
+    <div class="ke-inbox-empty">La réception centralisée nécessite encore la connexion sécurisée Firebase. Les avis envoyés depuis les appareils des visiteurs ne peuvent pas apparaître ici sans cette connexion.</div>
+  </section>
+</div>
+
+<script id="ke-feedback-script">
+(function(){
+  const fab=document.getElementById('keFeedbackFab');
+  const overlay=document.getElementById('keFeedbackOverlay');
+  const inbox=document.getElementById('keInboxOverlay');
+  const form=document.getElementById('keFeedbackForm');
+  const name=document.getElementById('keFeedbackName');
+  const rating=document.getElementById('keFeedbackRating');
+  const message=document.getElementById('keFeedbackMessage');
+  const cancel=document.getElementById('keFeedbackCancel');
+  const close=document.getElementById('keFeedbackClose');
+  const wa=document.getElementById('keFeedbackWhatsApp');
+  if(!fab||!overlay||!form||!message||!rating)return;
+  function openModal(){overlay.hidden=false;document.body.style.overflow='hidden';rating.focus();}
+  function closeModal(){overlay.hidden=true;document.body.style.overflow='';}
+  function openInbox(){if(inbox){inbox.hidden=false;document.body.style.overflow='hidden';}}
+  function closeInbox(){if(inbox){inbox.hidden=true;document.body.style.overflow='';}}
+  function buildText(){
+    return 'Appréciation : '+rating.value+'\n'
+      +'Avis : '+message.value.trim();
+  }
+  fab.addEventListener('click',openModal);
+  cancel.addEventListener('click',closeModal);
+  close.addEventListener('click',closeModal);
+  if(inbox){
+    document.getElementById('keInboxClose').addEventListener('click',closeInbox);
+    inbox.addEventListener('click',e=>{if(e.target===inbox)closeInbox();});
+  }
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.hidden)closeModal();if(inbox&&!inbox.hidden)closeInbox();}});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!rating.value||!message.value.trim())return;
+    const payload={name:name.value.trim(),rating:rating.value,message:message.value.trim(),page:window.location.href,date:new Date().toISOString()};
+    try{
+      const key='kelectro224_feedback_local_v1';
+      const items=JSON.parse(localStorage.getItem(key)||'[]');
+      items.push(payload);
+      localStorage.setItem(key,JSON.stringify(items));
+    }catch(err){}
+    const url='https://wa.me/224610040507?text='+encodeURIComponent(buildText());
+    window.open(url,'_blank','noopener,noreferrer');
+    closeModal();
+    form.reset();
+  });
+  wa.addEventListener('click',function(){
+    if(!rating.value||!message.value.trim()){alert('Choisissez une appréciation et écrivez votre avis avant de continuer.');return;}
+    window.open('https://wa.me/224610040507?text='+encodeURIComponent(buildText()),'_blank','noopener,noreferrer');
+  });
+  // Interface d'administration volontairement non exposée dans la navigation tant que
+  // Firebase Authentication et les règles Firestore ne sont pas configurées.
+  window.openKElectroFeedbackInbox=openInbox;
+})();
+</script>
+
+
+<script id="ke-inbox-nav-script">
+document.addEventListener('DOMContentLoaded',function(){
+ const link=document.getElementById('keFeedbackInboxNav');
+ if(link)link.addEventListener('click',function(e){e.preventDefault();if(window.openKElectroFeedbackInbox)window.openKElectroFeedbackInbox();});
+});
+</script>
 </body></html>
 <style>
 
