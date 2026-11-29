@@ -2277,13 +2277,63 @@ footer{padding:24px 5%!important}
   <div class="client-view" id="clientViewLogin" hidden>
    <div class="client-card client-auth-card">
     <div class="client-auth-heading"><span class="client-auth-kicker">VOTRE COMPTE K-ELECTRO</span><h4>Créer un compte ou se connecter</h4><p>Choisissez votre méthode préférée pour accéder à votre espace client.</p></div>
-    <form class="client-email-login" onsubmit="submitClientEmailLogin(event)">
+    <form class="client-email-login" id="clientEmailLoginForm" onsubmit="submitClientEmailLogin(event)">
      <label for="clientLoginEmail">Adresse e-mail</label>
      <input id="clientLoginEmail" name="email" type="email" autocomplete="email" placeholder="exemple@email.com" required>
      <label for="clientLoginPassword">Mot de passe</label>
-     <input id="clientLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+     <div class="client-password-wrap">
+      <input id="clientLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Au moins 6 caractères" minlength="6" required>
+      <button class="client-password-toggle" id="clientPasswordToggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+     </div>
      <button class="client-primary" type="submit">Se connecter</button>
+     <button class="client-auth-secondary" id="clientCreateAccount" type="button">Créer mon compte</button>
+     <button class="client-auth-forgot" id="clientForgotPassword" type="button">Mot de passe oublié ?</button>
+     <p id="clientAuthStatus" class="client-auth-status" role="status" aria-live="polite"></p>
     </form>
+    <form class="client-email-login client-register-form" id="clientRegisterForm" onsubmit="submitClientRegistration(event)" hidden>
+     <div class="client-register-heading">
+      <h5>Créer votre compte K-Electro 224</h5>
+      <p>Renseignez les informations ci-dessous pour ouvrir votre espace personnel.</p>
+     </div>
+     <label for="clientRegisterName">Nom et prénom</label>
+     <input id="clientRegisterName" name="name" type="text" autocomplete="name" placeholder="Votre nom complet" minlength="2" required>
+     <label for="clientRegisterEmail">Adresse e-mail</label>
+     <input id="clientRegisterEmail" name="email" type="email" autocomplete="email" placeholder="exemple@email.com" required>
+     <label for="clientRegisterPhone">Téléphone</label>
+     <input id="clientRegisterPhone" name="phone" type="tel" autocomplete="tel" placeholder="+224 ..." required>
+     <label for="clientRegisterPassword">Créer un mot de passe</label>
+     <div class="client-password-wrap">
+      <input id="clientRegisterPassword" name="password" type="password" autocomplete="new-password" placeholder="Au moins 6 caractères" minlength="6" required>
+      <button class="client-password-toggle" id="clientRegisterPasswordToggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+     </div>
+     <label for="clientRegisterPasswordConfirm">Confirmer le mot de passe</label>
+     <div class="client-password-wrap">
+      <input id="clientRegisterPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" placeholder="Répétez votre mot de passe" minlength="6" required>
+      <button class="client-password-toggle" id="clientRegisterConfirmToggle" type="button" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false" title="Afficher la confirmation du mot de passe">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+     </div>
+     <button class="client-primary" id="clientRegisterSubmit" type="submit">Valider la création de mon compte</button>
+     <button class="client-auth-secondary" id="clientBackToLogin" type="button">J'ai déjà un compte : me connecter</button>
+     <p id="clientRegisterStatus" class="client-auth-status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="clientSignedInPanel" class="client-signed-in" hidden>
+     <div class="client-profile-heading">
+      <span class="client-profile-check" aria-hidden="true">✓</span>
+      <div><h5>Mon profil client</h5><p id="clientProfileConnectionState">Connecté</p></div>
+     </div>
+     <div class="client-profile-details">
+      <div><small>Nom complet</small><strong id="clientProfileName">À renseigner</strong></div>
+      <div><small>Adresse e-mail</small><strong id="clientProfileEmail">À renseigner</strong></div>
+      <div><small>Téléphone</small><strong id="clientProfilePhone">À renseigner</strong></div>
+     </div>
+     <p id="clientSignedInText" class="client-profile-message"></p>
+     <button class="client-primary" id="clientSignOut" type="button">Se déconnecter</button>
+    </div>
     <div class="client-auth-divider"><span>Ou continuer avec</span></div>
     <button class="google-signin client-auth-provider" type="button" onclick="authProviderSetupNotice('Google')"><span class="google-g" aria-hidden="true">G</span><span>Continuer avec Google</span></button>
     <button class="apple-signin client-auth-provider" type="button" onclick="authProviderSetupNotice('Apple')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7s1.8.7 3 .7c1.2 0 2-.9 2.7-2.1.9-1.2 1.2-2.5 1.2-2.6-.1 0-2.1-.8-2.1-3.7zM14.5 6.5c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2.1-.5 2.8-1.3z"/></svg><span>Continuer avec Apple</span></button>
@@ -4177,7 +4227,104 @@ html{scroll-padding-top:calc(var(--ke-site-header-height,100px) + 12px)!importan
  background:#dce5f0!important;
 }
 </style>
-\n</body></html>
+\n</body>
+<style id="ke-client-create-account-visible">
+#googleModal .client-auth-secondary{width:100%;min-height:46px;margin-top:9px;padding:11px 14px;border:1px solid #0756b5;border-radius:10px;background:#fff;color:#0756b5;font-weight:800;cursor:pointer}
+#googleModal .client-auth-secondary:hover{background:#eef6ff}
+#googleModal .client-auth-forgot{display:block;margin:4px auto 0;border:0;background:transparent;color:#0756b5;text-decoration:underline;padding:9px;cursor:pointer;font:inherit;font-size:13px}
+#googleModal .client-auth-status{margin:6px 0 0;font-size:13px;line-height:1.45}
+#googleModal .client-signed-in{padding:14px;background:#f1f8f3;border:1px solid #cce8d3;border-radius:12px}
+#googleModal [hidden]{display:none!important}
+</style>
+
+
+<style id="ke-password-eye-style">
+#googleModal .client-password-wrap{position:relative!important;width:100%!important;display:block!important}
+#googleModal .client-password-wrap input{width:100%!important;padding-right:52px!important;box-sizing:border-box!important}
+#googleModal .client-password-toggle{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;width:36px!important;height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#52657b!important;cursor:pointer!important;padding:6px!important}
+#googleModal .client-password-toggle svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#googleModal .client-password-toggle:focus-visible{outline:2px solid #0756b5!important;outline-offset:2px!important}
+</style>
+
+
+<script id="ke-password-eye-script">
+(() => {
+ const input = document.getElementById("clientLoginPassword");
+ const toggle = document.getElementById("clientPasswordToggle");
+ if (!input || !toggle || toggle.dataset.ready === "1") return;
+ toggle.dataset.ready = "1";
+ toggle.addEventListener("click", () => {
+   const show = input.type === "password";
+   input.type = show ? "text" : "password";
+   toggle.setAttribute("aria-pressed", String(show));
+   toggle.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+   toggle.setAttribute("title", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+   input.focus();
+ });
+})();
+</script>
+
+
+<script id="ke-registration-password-toggles">
+(() => {
+  const bind = (inputId, buttonId) => {
+    const input = document.getElementById(inputId);
+    const button = document.getElementById(buttonId);
+    if (!input || !button || button.dataset.ready === "1") return;
+    button.dataset.ready = "1";
+    button.addEventListener("click", () => {
+      const visible = input.type === "password";
+      input.type = visible ? "text" : "password";
+      button.setAttribute("aria-pressed", String(visible));
+      const label = visible ? "Masquer le mot de passe" : "Afficher le mot de passe";
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      input.focus();
+    });
+  };
+  bind("clientRegisterPassword", "clientRegisterPasswordToggle");
+  bind("clientRegisterPasswordConfirm", "clientRegisterConfirmToggle");
+})();
+</script>
+
+
+<style id="ke-registration-form-layout">
+#googleModal .client-register-form{margin-top:14px!important}
+#googleModal .client-register-heading h5{margin:0 0 6px;color:#153653;font-size:17px}
+#googleModal .client-register-heading p{margin:0 0 8px;color:#60758b;font-size:13px;line-height:1.45}
+#googleModal .client-register-form input{width:100%;box-sizing:border-box}
+#googleModal .client-register-form button:disabled{opacity:.6;cursor:wait}
+#googleModal .client-register-form .client-auth-secondary{margin-top:8px}
+#googleModal .client-register-form .client-password-wrap{position:relative;width:100%}
+#googleModal .client-register-form .client-password-wrap input{padding-right:52px!important}
+#googleModal .client-register-form .client-password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#52657b;cursor:pointer;padding:6px}
+#googleModal .client-register-form .client-password-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+
+<style id="ke-client-success-profile-ui">
+#googleModal .client-signed-in{padding:17px!important;background:#f0fbf3!important;border:1px solid #b9e5c5!important;border-radius:15px!important;color:#173d27!important}
+#googleModal .client-profile-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+#googleModal .client-profile-check{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#168344;color:#fff;font-size:24px;font-weight:800}
+#googleModal .client-profile-heading h5{margin:0;color:#155b31;font-size:18px}
+#googleModal .client-profile-heading p{margin:3px 0 0;color:#26834a;font-size:12px;font-weight:700}
+#googleModal .client-profile-details{display:grid;gap:9px;margin:12px 0}
+#googleModal .client-profile-details>div{padding:10px 12px;background:#fff;border:1px solid #d5efdc;border-radius:10px;min-width:0}
+#googleModal .client-profile-details small{display:block;color:#668071;font-size:11px;margin-bottom:3px}
+#googleModal .client-profile-details strong{display:block;color:#183c29;font-size:14px;overflow-wrap:anywhere}
+#googleModal .client-profile-message{font-size:13px;line-height:1.45;color:#386249}
+.client-account-success-overlay{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,25,15,.62)}
+.client-account-success-overlay.show{display:flex}
+.client-account-success-card{width:min(100%,430px);padding:28px 24px;text-align:center;background:#f5fff7;border:2px solid #34a853;border-radius:22px;box-shadow:0 20px 70px #0005;color:#183c29}
+.client-account-success-icon{width:66px;height:66px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#168344;color:#fff;font-size:38px;font-weight:800}
+.client-account-success-card h3{margin:0 0 10px;color:#146c35;font-size:22px}
+.client-account-success-card p{line-height:1.5;margin:8px 0}
+.client-account-success-note{font-size:13px;color:#4c7259}
+.client-account-success-card button{width:100%;margin-top:16px;padding:13px 16px;border:0;border-radius:11px;background:#168344;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+body.client-success-open{overflow:hidden}
+</style>
+
+</html>
 <style id="ke-client-email-login-fields">
 #googleModal .client-email-login{
  display:grid!important;
@@ -4250,7 +4397,7 @@ html{scroll-padding-top:calc(var(--ke-site-header-height,100px) + 12px)!importan
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged
+  sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -4306,21 +4453,91 @@ window.submitClientEmailLogin = async function(event) {
   }
 };
 
-byId("clientCreateAccount")?.addEventListener("click", async () => {
-  const form = byId("clientEmailLoginForm");
-  if (!form?.reportValidity()) return;
-  authStatus("Création du compte…");
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth, byId("clientLoginEmail").value.trim(), byId("clientLoginPassword").value
-    );
-    await sendEmailVerification(result.user);
-    authStatus("Compte créé. Consultez votre boîte e-mail pour confirmer votre adresse.");
-  } catch (error) {
-    authStatus(authError(error), true);
-  }
+
+function setClientAuthView(view) {
+  const login = byId("clientEmailLoginForm");
+  const register = byId("clientRegisterForm");
+  if (login) login.hidden = view !== "login";
+  if (register) register.hidden = view !== "register";
+  const status = byId(view === "register" ? "clientRegisterStatus" : "clientAuthStatus");
+  if (status) status.textContent = "";
+}
+byId("clientCreateAccount")?.addEventListener("click", () => {
+  const email = byId("clientLoginEmail")?.value.trim();
+  if (email && byId("clientRegisterEmail")) byId("clientRegisterEmail").value = email;
+  setClientAuthView("register");
+  byId("clientRegisterName")?.focus();
+});
+byId("clientBackToLogin")?.addEventListener("click", () => {
+  const email = byId("clientRegisterEmail")?.value.trim();
+  if (email && byId("clientLoginEmail")) byId("clientLoginEmail").value = email;
+  setClientAuthView("login");
+  byId("clientLoginPassword")?.focus();
 });
 
+function showAccountCreatedModal(name, email) {
+  let modal = byId("clientAccountSuccessModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "clientAccountSuccessModal";
+    modal.className = "client-account-success-overlay";
+    modal.innerHTML = `
+      <section class="client-account-success-card" role="dialog" aria-modal="true" aria-labelledby="clientAccountSuccessTitle">
+       <div class="client-account-success-icon" aria-hidden="true">✓</div>
+       <h3 id="clientAccountSuccessTitle">Compte créé avec succès !</h3>
+       <p id="clientAccountSuccessText"></p>
+       <p class="client-account-success-note">Un e-mail de vérification vient d'être envoyé. Vérifiez votre boîte de réception et vos courriers indésirables.</p>
+       <button type="button" id="clientAccountSuccessContinue">Continuer vers la connexion</button>
+      </section>`;
+    document.body.appendChild(modal);
+    byId("clientAccountSuccessContinue").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("client-success-open");
+      byId("clientLoginEmail")?.focus();
+    });
+  }
+  byId("clientAccountSuccessText").textContent = "Bienvenue " + name + " ! Votre compte est créé avec l'adresse " + email + ". Vous pouvez maintenant vous connecter.";
+  modal.classList.add("show");
+  document.body.classList.add("client-success-open");
+}
+
+window.submitClientRegistration = async function(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const name = byId("clientRegisterName").value.trim();
+  const email = byId("clientRegisterEmail").value.trim();
+  const phone = byId("clientRegisterPhone").value.trim();
+  const password = byId("clientRegisterPassword").value;
+  const confirmation = byId("clientRegisterPasswordConfirm").value;
+  const status = byId("clientRegisterStatus");
+  if (password !== confirmation) {
+    status.textContent = "Les deux mots de passe ne correspondent pas.";
+    status.style.color = "#b42318";
+    byId("clientRegisterPasswordConfirm").focus();
+    return;
+  }
+  const submit = byId("clientRegisterSubmit");
+  submit.disabled = true;
+  status.textContent = "Création de votre compte en cours…";
+  status.style.color = "#176b3a";
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(result.user, { displayName: name });
+    await sendEmailVerification(result.user);
+    try { localStorage.setItem("ke224_profile_" + result.user.uid, JSON.stringify({ name, email, phone })); } catch (_) {}
+    await signOut(auth);
+    byId("clientLoginEmail").value = email;
+    form.reset();
+    setClientAuthView("login");
+    showAccountCreatedModal(name, email);
+  } catch (error) {
+    status.textContent = authError(error);
+    status.style.color = "#b42318";
+  } finally {
+    submit.disabled = false;
+  }
+};
 byId("clientForgotPassword")?.addEventListener("click", async () => {
   const email = byId("clientLoginEmail")?.value.trim();
   if (!email) {
@@ -4346,17 +4563,34 @@ byId("clientSignOut")?.addEventListener("click", async () => {
 });
 
 onAuthStateChanged(auth, user => {
-  const form = byId("clientEmailLoginForm");
   const signed = byId("clientSignedInPanel");
-  const signedText = byId("clientSignedInText");
+  const login = byId("clientEmailLoginForm");
+  const register = byId("clientRegisterForm");
+  const socialDivider = document.querySelector("#clientViewLogin .client-auth-divider");
+  const socialButtons = document.querySelectorAll("#clientViewLogin .client-auth-provider");
   if (user) {
-    if (form) form.hidden = true;
+    if (login) login.hidden = true;
+    if (register) register.hidden = true;
     if (signed) signed.hidden = false;
-    if (signedText) signedText.textContent = "Connecté : " + user.email +
-      (user.emailVerified ? "" : " (adresse à vérifier)");
+    if (socialDivider) socialDivider.hidden = true;
+    socialButtons.forEach(button => button.hidden = true);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("ke224_profile_" + user.uid) || "{}"); } catch (_) {}
+    const name = user.displayName || saved.name || "Client K-Electro 224";
+    const email = user.email || saved.email || "";
+    const phone = saved.phone || "Non renseigné";
+    if (byId("clientProfileName")) byId("clientProfileName").textContent = name;
+    if (byId("clientProfileEmail")) byId("clientProfileEmail").textContent = email;
+    if (byId("clientProfilePhone")) byId("clientProfilePhone").textContent = phone;
+    if (byId("clientProfileConnectionState")) byId("clientProfileConnectionState").textContent = user.emailVerified ? "Connecté · e-mail vérifié" : "Connecté · e-mail à vérifier";
+    if (byId("clientSignedInText")) byId("clientSignedInText").textContent = user.emailVerified
+      ? "Votre profil est ouvert. Vous êtes connecté à votre espace client."
+      : "Votre profil est ouvert. Pensez à vérifier votre adresse e-mail pour sécuriser votre compte.";
   } else {
-    if (form) form.hidden = false;
     if (signed) signed.hidden = true;
+    if (socialDivider) socialDivider.hidden = false;
+    socialButtons.forEach(button => button.hidden = false);
+    if (login && register && login.hidden && register.hidden) login.hidden = false;
   }
 });
 </script>
