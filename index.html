@@ -3468,6 +3468,45 @@ document.addEventListener('DOMContentLoaded',function(){
  if(link)link.addEventListener('click',function(e){e.preventDefault();if(window.openKElectroFeedbackInbox)window.openKElectroFeedbackInbox();});
 });
 </script>
+
+<style id="ke-fixed-site-header">
+/* En-tête principal toujours visible pendant le défilement */
+body{padding-top:var(--ke-site-header-height,0px)!important}
+body>header:not(.head){
+  position:fixed!important;
+  top:0!important;left:0!important;right:0!important;
+  width:100%!important;
+  z-index:99980!important;
+  margin:0!important;
+  transform:none!important;
+}
+html{scroll-padding-top:calc(var(--ke-site-header-height,100px) + 12px)!important}
+#accueil,#catalogue,#contact{scroll-margin-top:calc(var(--ke-site-header-height,100px) + 12px)!important}
+</style>
+<script id="ke-fixed-site-header-script">
+(function(){
+  function keepHeaderVisible(){
+    const header=document.querySelector('body>header:not(.head)');
+    if(!header)return;
+    const update=function(){
+      const h=Math.ceil(header.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--ke-site-header-height',h+'px');
+    };
+    update();
+    if('ResizeObserver' in window){
+      const observer=new ResizeObserver(update);
+      observer.observe(header);
+    }else{
+      window.addEventListener('resize',update,{passive:true});
+    }
+    window.addEventListener('load',update,{once:true});
+    setTimeout(update,250);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',keepHeaderVisible);
+  else keepHeaderVisible();
+})();
+</script>
+
 </body></html>
 <style>
 
