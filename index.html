@@ -1191,6 +1191,223 @@ img,svg,video,canvas{max-width:100%}
 #cartModal .profile-account-note{margin:4px 2px 10px}
 @media(max-width:520px){#cartModal .order-summary-card{padding:11px}#cartModal .order-summary-details{gap:8px}}
 </style>
+
+<style id="ke-professional-modal-layout">
+/* Fenêtres adaptatives : aucun script injecté dans les modèles d'impression */
+:root { --ke-modal-viewport-height: 100vh; }
+@supports (height: 100dvh) {
+  :root { --ke-modal-viewport-height: 100dvh; }
+}
+.modal {
+  box-sizing: border-box !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: var(--ke-modal-viewport-height) !important;
+  max-height: var(--ke-modal-viewport-height) !important;
+  min-height: 0 !important;
+  padding: max(10px, env(safe-area-inset-top)) 9px max(12px, env(safe-area-inset-bottom)) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.modal.show { display: flex !important; }
+.modal > .panel {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  width: min(570px, 100%) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(var(--ke-modal-viewport-height) - 22px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  margin: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.client-panel {
+  width: min(620px, 100%) !important;
+  max-height: calc(var(--ke-modal-viewport-height) - 22px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+.client-panel .panelhead {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+}
+.client-panel .client-view {
+  padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+}
+@media (max-width: 600px) {
+  .modal { padding-left: 7px !important; padding-right: 7px !important; }
+  .modal > .panel, .client-panel {
+    border-radius: 17px !important;
+  }
+}
+</style>
+
+
+<style id="ke-espace-client-visible-final">
+/* Espace client : couche au-dessus de l'en-tête du site et panneau intégralement visible */
+#googleModal{
+  display:none;
+  position:fixed !important;
+  z-index:2147483000 !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-height:100dvh !important;
+  box-sizing:border-box !important;
+  padding: max(14px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom)) !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+#googleModal.show{display:flex !important}
+#googleModal > .client-panel{
+  position:relative !important;
+  z-index:1 !important;
+  transform:none !important;
+  flex:0 0 auto !important;
+  box-sizing:border-box !important;
+  width:min(620px,100%) !important;
+  max-width:620px !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:calc(100dvh - max(28px, env(safe-area-inset-top)) - max(28px, env(safe-area-inset-bottom))) !important;
+  margin:auto !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+#googleModal > .client-panel > .panelhead{
+  position:sticky !important;
+  top:0 !important;
+  z-index:30 !important;
+  flex:0 0 auto !important;
+  min-height:58px !important;
+  display:flex !important;
+  align-items:center !important;
+}
+#googleModal > .client-panel > .panelhead h2{
+  margin:0 !important;
+  line-height:1.25 !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+#googleModal .client-hero,
+#googleModal .client-tabs,
+#googleModal .client-view{
+  position:relative;
+  flex:0 0 auto;
+  min-width:0;
+}
+#googleModal .client-view{
+  padding-bottom:max(22px,env(safe-area-inset-bottom)) !important;
+}
+@media(max-width:600px){
+  #googleModal{
+    padding: max(12px, env(safe-area-inset-top)) 7px max(12px, env(safe-area-inset-bottom)) !important;
+  }
+  #googleModal > .client-panel{
+    width:100% !important;
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    border-radius:18px !important;
+  }
+}
+@supports not (height:100dvh){
+  #googleModal{height:100vh!important;max-height:100vh!important}
+  #googleModal > .client-panel{max-height:calc(100vh - 32px)!important}
+}
+</style>
+
+
+<style id="ke-cart-modal-visible-final">
+/* Panier : fenêtre entièrement accessible, même sur les petits écrans mobiles */
+#cartModal{
+  display:none;
+  position:fixed !important;
+  z-index:2147483001 !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-height:100dvh !important;
+  box-sizing:border-box !important;
+  padding:max(12px,env(safe-area-inset-top)) 9px max(14px,env(safe-area-inset-bottom)) !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+#cartModal.show{display:flex !important}
+#cartModal > .panel{
+  position:relative !important;
+  box-sizing:border-box !important;
+  flex:0 0 auto !important;
+  width:min(620px,100%) !important;
+  max-width:620px !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  margin:auto !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+#cartModal > .panel > .panelhead{
+  position:sticky !important;
+  top:0 !important;
+  z-index:25 !important;
+  display:flex !important;
+  align-items:center !important;
+  min-height:54px !important;
+}
+#cartModal > .panel > .panelhead h2{
+  margin:0 !important;
+  line-height:1.25 !important;
+}
+#cartModal #cartItems{
+  min-width:0 !important;
+  overflow-wrap:anywhere !important;
+}
+#cartModal .cart-actions,
+#cartModal .panel-actions,
+#cartModal .actions{
+  flex-wrap:wrap !important;
+}
+@media(max-width:600px){
+  #cartModal{
+    padding:max(10px,env(safe-area-inset-top)) 7px max(12px,env(safe-area-inset-bottom)) !important;
+  }
+  #cartModal > .panel{
+    width:100% !important;
+    max-height:calc(100dvh - 22px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    border-radius:18px !important;
+  }
+}
+@supports not (height:100dvh){
+  #cartModal{height:100vh!important;max-height:100vh!important}
+  #cartModal > .panel{max-height:calc(100vh - 30px)!important}
+}
+</style>
+
 </head>
 <body>
 <header>
