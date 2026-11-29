@@ -2411,7 +2411,8 @@ function generateOrderReceiptPDF(){
     <label><input type="radio" name="rating" value="5"><span>★</span></label>
    </div>
    <label>Votre commentaire<textarea name="comment" required maxlength="1000" rows="4" placeholder="Partagez votre expérience avec ce produit..."></textarea></label>
-   <button class="review-submit" type="submit">Envoyer mon avis</button>
+   
+   <button class="review-submit" type="submit" id="productReviewWhatsApp" style="margin-top:8px;background:#eaf8ef;color:#176b3a;border:1px solid #b9dfc6">Envoyer mon avis sur WhatsApp</button>
   </form>
   <p class="review-privacy">Merci pour votre retour. N’indiquez pas de données personnelles dans votre commentaire.</p>
  </div>
@@ -2420,7 +2421,7 @@ function generateOrderReceiptPDF(){
  <div class="review-inbox-dialog" role="dialog" aria-modal="true" aria-labelledby="reviewInboxTitle">
   <div class="review-inbox-head"><div><span class="review-kicker">ESPACE DE GESTION</span><h2 id="reviewInboxTitle">Boîte de réception des avis</h2><p id="reviewInboxCount">Aucun avis pour le moment.</p></div><button type="button" class="review-close" onclick="closeReviewInbox()" aria-label="Fermer">×</button></div>
   <div class="review-inbox-list" id="reviewInboxList"></div>
-  <p class="review-storage-note">Attention : cette boîte est stockée localement dans ce navigateur. Pour recevoir et consulter les avis de tous les clients sur différents appareils, il faudra connecter une base de données sécurisée.</p>
+  <p class="review-storage-note">Les avis du site et des produits sont regroupés ici. Stockage local à cet appareil uniquement. Pour centraliser les avis de tous les visiteurs, une base de données sécurisée doit être connectée.</p>
  </div>
 </div>
 <style>
@@ -2478,11 +2479,31 @@ function openReviewInbox(){renderReviewInbox();document.getElementById('reviewIn
 function closeReviewInbox(){document.getElementById('reviewInboxModal').hidden=true;document.body.style.overflow='';}
 function renderReviewInbox(){
  const list=document.getElementById('reviewInboxList');if(!list)return;
- const reviews=getProductReviews();
- document.getElementById('reviewInboxCount').textContent=reviews.length+' avis enregistré(s) sur cet appareil.';
- list.innerHTML=reviews.length?reviews.map(r=>'<article class="review-entry"><div class="review-entry-head"><div><strong>'+receiptEscape(r.productName)+'</strong><br><small>'+receiptEscape(r.reviewer)+' · '+receiptEscape(r.date)+'</small></div><span class="review-entry-stars">'+('★'.repeat(r.rating))+('☆'.repeat(5-r.rating))+'</span></div><p>'+receiptEscape(r.comment)+'</p><button type="button" onclick="deleteProductReview(\''+receiptEscape(r.id)+'\')">Supprimer cet avis</button></article>').join(''):'<div class="review-empty">Aucun avis reçu pour le moment.</div>';
+ const productReviews=getProductReviews();
+ let siteReviews=[];try{siteReviews=JSON.parse(localStorage.getItem('kelectro224_feedback_local_v1')||'[]')}catch(e){}
+ const all=[
+  ...productReviews.map(r=>({...r,kind:'product',sortDate:r.date||''})),
+  ...siteReviews.map((r,i)=>({...r,id:r.id||('SITE-'+i),kind:'site',sortDate:r.date||''}))
+ ];
+ all.sort((a,b)=>String(b.sortDate).localeCompare(String(a.sortDate)));
+ document.getElementById('reviewInboxCount').textContent=all.length+' avis enregistré(s) sur cet appareil : '+productReviews.length+' sur les produits et '+siteReviews.length+' sur le site.';
+ list.innerHTML=all.length?all.map(r=>{
+  if(r.kind==='site'){
+   const date=r.date?new Date(r.date).toLocaleString('fr-FR'):'Date inconnue';
+   return '<article class="review-entry"><div class="review-entry-head"><div><strong>AVIS CONCERNANT LE SITE</strong><br><small>'+receiptEscape(r.name||'Visiteur')+' · '+receiptEscape(date)+'</small></div><span class="review-entry-stars">'+receiptEscape(r.rating||'')+'</span></div><p>'+receiptEscape(r.message||'')+'</p><button type="button" onclick="deleteSiteFeedback(\''+String(r.id||'').replace(/[^a-zA-Z0-9_-]/g,'')+'\')">Supprimer cet avis</button></article>';
+  }
+  return '<article class="review-entry"><div class="review-entry-head"><div><strong>'+receiptEscape(r.productName)+'</strong><br><small>AVIS PRODUIT · '+receiptEscape(r.reviewer)+' · '+receiptEscape(r.date)+'</small></div><span class="review-entry-stars">'+('★'.repeat(Number(r.rating)||0))+('☆'.repeat(5-(Number(r.rating)||0)))+'</span></div><p>'+receiptEscape(r.comment)+'</p><button type="button" onclick="deleteProductReview(\''+receiptEscape(r.id)+'\')">Supprimer cet avis</button></article>';
+ }).join(''):'<div class="review-empty">Aucun avis reçu pour le moment.</div>';
+}
+function deleteSiteFeedback(id){
+ if(!confirm('Supprimer définitivement cet avis de ce navigateur ?'))return;
+ let items=[];try{items=JSON.parse(localStorage.getItem('kelectro224_feedback_local_v1')||'[]')}catch(e){}
+ items=items.filter((r,i)=>(r.id||('SITE-'+i))!==id);
+ localStorage.setItem('kelectro224_feedback_local_v1',JSON.stringify(items));
+ renderReviewInbox();
 }
 function deleteProductReview(id){if(!confirm('Supprimer définitivement cet avis de ce navigateur ?'))return;saveProductReviews(getProductReviews().filter(r=>r.id!==id));renderReviewInbox();}
+
 document.getElementById('productReviewForm').addEventListener('submit',event=>{
  event.preventDefault();
  const form=event.currentTarget,fd=new FormData(form);
@@ -2491,8 +2512,9 @@ document.getElementById('productReviewForm').addEventListener('submit',event=>{
  if(!review.reviewer||!review.rating||!review.comment)return;
  const reviews=getProductReviews();reviews.unshift(review);
  if(!saveProductReviews(reviews)){alert("Impossible d'enregistrer cet avis sur cet appareil.");return;}
+ const waText='AVIS SUR LE PRODUIT : '+product.name+'\\nNom : '+review.reviewer+'\\nNote : '+review.rating+'/5\\nAvis : '+review.comment;
+ window.open('https://wa.me/224610040507?text='+encodeURIComponent(waText),'_blank','noopener,noreferrer');
  closeProductReview();
- alert("Merci ! Votre avis a bien été enregistré.");
 });
 <\/script>
 
@@ -3388,9 +3410,9 @@ document.getElementById('productReviewForm').addEventListener('submit',event=>{
       </label>
       <div class="ke-feedback-actions">
         <button type="button" id="keFeedbackCancel">Annuler</button>
-        <button type="submit" id="keFeedbackSend">Envoyer mon avis</button>
+        
       </div>
-      <button type="button" class="ke-feedback-whatsapp" id="keFeedbackWhatsApp">Envoyer aussi par WhatsApp</button>
+      <button type="submit" class="ke-feedback-whatsapp" id="keFeedbackWhatsApp">Envoyer mon avis sur WhatsApp</button>
     </form>
     <p class="ke-feedback-privacy">Merci pour votre contribution. Vous pouvez transmettre votre avis sur le site ou directement par WhatsApp.</p>
   </section>
@@ -3439,21 +3461,16 @@ document.getElementById('productReviewForm').addEventListener('submit',event=>{
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!rating.value||!message.value.trim())return;
-    const payload={name:name.value.trim(),rating:rating.value,message:message.value.trim(),page:window.location.href,date:new Date().toISOString()};
+    const payload={id:'SITE-'+Date.now().toString(36).toUpperCase(),name:name.value.trim(),rating:rating.value,message:message.value.trim(),page:window.location.href,date:new Date().toISOString()};
     try{
       const key='kelectro224_feedback_local_v1';
       const items=JSON.parse(localStorage.getItem(key)||'[]');
       items.push(payload);
       localStorage.setItem(key,JSON.stringify(items));
     }catch(err){}
-    const url='https://wa.me/224610040507?text='+encodeURIComponent(buildText());
-    window.open(url,'_blank','noopener,noreferrer');
+    window.open('https://wa.me/224610040507?text='+encodeURIComponent(buildText()),'_blank','noopener,noreferrer');
     closeModal();
     form.reset();
-  });
-  wa.addEventListener('click',function(){
-    if(!rating.value||!message.value.trim()){alert('Choisissez une appréciation et écrivez votre avis avant de continuer.');return;}
-    window.open('https://wa.me/224610040507?text='+encodeURIComponent(buildText()),'_blank','noopener,noreferrer');
   });
   // Interface d'administration volontairement non exposée dans la navigation tant que
   // Firebase Authentication et les règles Firestore ne sont pas configurées.
