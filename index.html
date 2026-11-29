@@ -1408,6 +1408,258 @@ img,svg,video,canvas{max-width:100%}
 }
 </style>
 
+
+<style id="ke-client-auth-provider-design">
+.client-login-cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:15px;padding:13px 16px;border:0;border-radius:12px;background:linear-gradient(100deg,#0756b5,#0785df);color:#fff;font-size:14px;font-weight:850;cursor:pointer;box-shadow:0 7px 18px #0756b533}
+.client-login-cta span{font-size:20px;line-height:1}
+.client-login-cta:focus-visible,.client-auth-provider:focus-visible{outline:3px solid #8bc5ff;outline-offset:3px}
+.client-auth-card{padding:18px!important}
+.client-auth-heading{text-align:center;margin:2px 0 17px}
+.client-auth-kicker{display:block;color:#0872ca;font-size:10px;font-weight:900;letter-spacing:1.1px;margin-bottom:7px}
+.client-auth-heading h4{font-size:19px!important;margin-bottom:7px!important}
+.client-auth-heading p{font-size:12px;line-height:1.55}
+.client-auth-provider{display:flex!important;align-items:center;justify-content:center;gap:11px;width:100%;min-height:51px;margin:10px 0!important;padding:12px 15px!important;border:1px solid #d7e1ec!important;border-radius:12px!important;background:#fff!important;color:#24364b!important;font-size:14px!important;font-weight:800!important;cursor:pointer;box-shadow:0 3px 10px #183b5d0a}
+.client-auth-provider:hover{background:#f7faff!important;border-color:#9ebfe2!important}
+.client-auth-provider .google-g{font-size:21px;font-weight:900;color:#4285f4}
+.client-auth-provider svg{width:21px;height:21px;fill:#111;flex:0 0 21px}
+@media(max-width:480px){.client-login-cta{font-size:13px;padding:12px}.client-auth-card{padding:14px!important}.client-auth-provider{min-height:49px;font-size:13px!important}}
+</style>
+
+
+<style id="ke-review-modal-layer-fix-v2">
+/* Hiérarchie unique des fenêtres : produit > boîte d'avis > espace client */
+#googleModal{z-index:2147483000!important}
+#reviewInboxModal{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483600!important;
+}
+#productReviewModal{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483640!important;
+}
+#reviewInboxModal[hidden],#productReviewModal[hidden]{display:none!important}
+#reviewInboxModal:not([hidden]),#productReviewModal:not([hidden]){
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#reviewInboxModal:not([hidden]){
+  padding: max(12px,env(safe-area-inset-top)) 9px max(14px,env(safe-area-inset-bottom))!important;
+  overflow:auto!important;
+  box-sizing:border-box!important;
+}
+#reviewInboxModal .review-inbox-dialog{
+  width:min(620px,100%)!important;
+  max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
+}
+#productReviewModal:not([hidden]){
+  padding:max(12px,env(safe-area-inset-top)) 9px max(14px,env(safe-area-inset-bottom))!important;
+  overflow:auto!important;
+  box-sizing:border-box!important;
+  background:#071a30b8!important;
+}
+#productReviewModal .review-dialog{
+  width:min(480px,100%)!important;
+  max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  height:auto!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+@media(max-width:600px){
+  #reviewInboxModal:not([hidden]),#productReviewModal:not([hidden]){
+    padding:10px 7px max(12px,env(safe-area-inset-bottom))!important;
+  }
+  #reviewInboxModal .review-inbox-dialog,
+  #productReviewModal .review-dialog{
+    max-height:calc(100dvh - 22px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+    border-radius:17px!important;
+  }
+}
+@supports not (height:100dvh){
+  #reviewInboxModal .review-inbox-dialog,
+  #productReviewModal .review-dialog{max-height:calc(100vh - 28px)!important}
+}
+</style>
+
+
+<style id="ke-restored-window-design">
+/* Habillage visuel uniquement : conserver les dimensions et contenus fonctionnels d'origine */
+.modal>.panel,
+.modal>.client-panel,
+#reviewInboxModal .review-inbox-dialog,
+#productReviewModal .review-dialog{
+  border:1px solid #e5edf6;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 18px 55px rgba(7,27,52,.18),0 3px 12px rgba(7,27,52,.06);
+}
+.modal{backdrop-filter:blur(4px)}
+.modal>.panel>.panelhead,
+.modal>.client-panel>.panelhead{
+  border-bottom:1px solid #edf2f7;
+}
+.modal>.panel>.panelhead h2,
+.modal>.client-panel>.panelhead h2{
+  color:#173b60;
+  font-weight:800;
+  letter-spacing:-.2px;
+}
+.modal .close,
+#reviewInboxModal .review-close,
+#productReviewModal .review-close{
+  border-radius:50%;
+  transition:background .16s ease,transform .16s ease;
+}
+.modal .close:hover,
+#reviewInboxModal .review-close:hover,
+#productReviewModal .review-close:hover{
+  background:#e8f1fb;
+  transform:rotate(4deg);
+}
+.modal button,
+#reviewInboxModal button,
+#productReviewModal button{
+  transition:filter .16s ease,box-shadow .16s ease;
+}
+#reviewInboxModal .review-inbox-dialog,
+#productReviewModal .review-dialog{
+  background:#fff;
+}
+#reviewInboxModal .review-inbox-head{
+  padding-bottom:12px;
+  border-bottom:1px solid #edf2f7;
+}
+#reviewInboxModal .review-entry{
+  border-radius:12px;
+  border-color:#e6edf5;
+  background:#fbfdff;
+}
+#productReviewModal .review-dialog form>label{
+  color:#304b68;
+}
+#productReviewModal .review-dialog input,
+#productReviewModal .review-dialog textarea{
+  border-radius:10px;
+  border-color:#dce6f1;
+}
+@media(max-width:600px){
+  #reviewInboxModal .review-inbox-dialog,
+  #productReviewModal .review-dialog{border-radius:16px}
+}
+</style>
+
+
+<style id="ke-client-delivery-window-professional">
+/* Couche de dialogue : Espace client */
+#googleModal{
+ position:fixed!important;inset:0!important;
+ z-index:2147483000!important;
+ box-sizing:border-box!important;
+ align-items:center!important;justify-content:center!important;
+ padding:max(12px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ background:rgba(5,18,36,.62)!important;
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+#googleModal.show{display:flex!important}
+#googleModal .client-panel{
+ position:relative!important;box-sizing:border-box!important;
+ width:min(540px,calc(100vw - 20px))!important;
+ max-width:540px!important;height:auto!important;min-height:0!important;
+ max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ margin:auto!important;overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+ border:1px solid #e3ebf5!important;border-radius:20px!important;
+ background:#fff!important;box-shadow:0 24px 75px rgba(0,0,0,.24)!important;
+}
+#googleModal .panelhead{
+ position:sticky!important;top:0!important;z-index:40!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:58px!important;padding:13px 17px!important;
+ background:rgba(255,255,255,.97)!important;border-bottom:1px solid #edf2f7!important;
+}
+#googleModal .client-hero{padding:16px 18px!important}
+#googleModal .client-tabs{
+ position:sticky!important;top:0!important;z-index:30!important;
+ display:flex!important;gap:6px!important;overflow-x:auto!important;
+ background:#fff!important;border-bottom:1px solid #edf2f7!important;
+}
+#googleModal .client-view{padding:14px 17px 20px!important}
+#googleModal .client-view[hidden]{display:none!important}
+
+/* Sélecteur d'itinéraire : toujours au-dessus du panier et de l'espace client */
+#deliveryPlanner{
+ position:fixed!important;inset:0!important;
+ z-index:2147483647!important;
+ box-sizing:border-box!important;
+ display:none!important;align-items:center!important;justify-content:center!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ max-height:100dvh!important;
+ padding:max(12px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+}
+#deliveryPlanner.open{display:flex!important}
+#deliveryPlanner .delivery-backdrop{
+ position:absolute!important;inset:0!important;
+ background:rgba(5,18,36,.68)!important;
+ -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+}
+#deliveryPlanner .delivery-panel{
+ position:relative!important;z-index:1!important;
+ box-sizing:border-box!important;
+ width:min(460px,calc(100vw - 20px))!important;
+ max-width:460px!important;height:auto!important;min-height:0!important;
+ max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ margin:auto!important;padding:22px 20px 18px!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+ border:1px solid #e4edf7!important;border-radius:20px!important;
+ background:#fff!important;box-shadow:0 24px 75px rgba(0,0,0,.25)!important;
+}
+#deliveryPlanner .delivery-close{
+ position:sticky!important;float:right!important;top:0!important;z-index:5!important;
+ margin:-5px -4px 0 8px!important;
+}
+#deliveryPlanner .delivery-heading-icon{clear:both}
+#deliveryPlanner .delivery-field{display:grid!important;gap:6px!important;margin:11px 0!important}
+#deliveryPlanner .delivery-field select,
+#deliveryPlanner .delivery-field input{
+ width:100%!important;min-height:45px!important;box-sizing:border-box!important;
+ border:1px solid #dbe5f0!important;border-radius:11px!important;
+ background:#fbfdff!important;padding:10px 12px!important;font-size:14px!important;
+}
+#deliveryPlanner .delivery-route-preview{margin:13px 0!important}
+#deliveryPlanner .delivery-map-btn,
+#deliveryPlanner .delivery-apply-btn{width:100%!important;min-height:46px!important;margin-top:9px!important}
+@media(max-width:600px){
+ #googleModal{padding:8px 7px max(10px,env(safe-area-inset-bottom))!important}
+ #googleModal .client-panel{
+  width:calc(100vw - 14px)!important;
+  max-height:calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  border-radius:17px!important;
+ }
+ #googleModal .panelhead{min-height:54px!important;padding:11px 14px!important}
+ #googleModal .client-hero{padding:13px 14px!important}
+ #googleModal .client-tabs{padding:7px 9px!important}
+ #googleModal .client-view{padding:11px 12px 17px!important}
+ #deliveryPlanner{padding:8px 7px max(10px,env(safe-area-inset-bottom))!important}
+ #deliveryPlanner .delivery-panel{
+  width:calc(100vw - 14px)!important;
+  max-height:calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  padding:18px 15px 15px!important;border-radius:17px!important;
+ }
+}
+@supports not (height:100dvh){
+ #googleModal .client-panel,#deliveryPlanner .delivery-panel{max-height:calc(100vh - 28px)!important}
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -1986,12 +2238,12 @@ footer{padding:24px 5%!important}
 <div class="modal" id="googleModal" role="dialog" aria-modal="true" aria-labelledby="googleTitle">
  <div class="panel client-panel">
   <div class="panelhead"><h2 id="googleTitle">Espace client</h2><button class="close" type="button" onclick="closeGoogleAccount()" aria-label="Fermer">×</button></div>
-  <div class="client-hero"><div class="eyebrow">Bienvenue chez K-Electro 224</div><h3>Votre espace, en toute simplicité.</h3><p>Retrouvez les accès utiles pour vos commandes et contactez notre équipe en quelques secondes.</p></div>
+  <div class="client-hero"><div class="eyebrow">Bienvenue chez K-Electro 224</div><h3>Votre espace, en toute simplicité.</h3><p>Retrouvez les accès utiles pour vos commandes et contactez notre équipe en quelques secondes.</p><button class="client-login-cta" type="button" onclick="showClientTab('login')">Se connecter / Créer un compte <span aria-hidden="true">→</span></button></div>
   <div class="client-tabs" role="tablist" aria-label="Navigation espace client">
+   <button class="client-tab" id="clientTabLogin" type="button" role="tab" aria-selected="false" onclick="showClientTab('login')">Se connecter</button>
    <button class="client-tab active" id="clientTabHome" type="button" role="tab" aria-selected="true" onclick="showClientTab('home')">Accueil</button>
    <button class="client-tab" id="clientTabTrack" type="button" role="tab" aria-selected="false" onclick="showClientTab('track')">Suivi commande</button>
    <button class="client-tab" id="clientTabReceipts" type="button" role="tab" aria-selected="false" onclick="showClientTab('receipts')">Mes bons</button>
-   <button class="client-tab" id="clientTabLogin" type="button" role="tab" aria-selected="false" onclick="showClientTab('login')">Se connecter</button>
   </div>
   <div class="client-view" id="clientViewHome">
    <div class="client-card"><h4>Bonjour et bienvenue !</h4><p>Vous pouvez consulter les informations de suivi, retrouver le catalogue ou joindre directement notre service client.</p>
@@ -2023,9 +2275,19 @@ footer{padding:24px 5%!important}
    </div>
   </div>
   <div class="client-view" id="clientViewLogin" hidden>
-   <div class="client-card"><h4>Connexion à votre compte</h4><p>La création et l’enregistrement des comptes clients sont en cours de configuration.</p>
-    <button class="google-signin" type="button" onclick="googleSetupNotice()"><span class="google-g">G</span> Continuer avec Google</button>
-    <div class="client-note">La connexion Google et l’accès par e-mail ne sont pas encore activés. Pour votre sécurité, ne saisissez aucun mot de passe sur cette version du site.</div>
+   <div class="client-card client-auth-card">
+    <div class="client-auth-heading"><span class="client-auth-kicker">VOTRE COMPTE K-ELECTRO</span><h4>Créer un compte ou se connecter</h4><p>Choisissez votre méthode préférée pour accéder à votre espace client.</p></div>
+    <form class="client-email-login" onsubmit="submitClientEmailLogin(event)">
+     <label for="clientLoginEmail">Adresse e-mail</label>
+     <input id="clientLoginEmail" name="email" type="email" autocomplete="email" placeholder="exemple@email.com" required>
+     <label for="clientLoginPassword">Mot de passe</label>
+     <input id="clientLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+     <button class="client-primary" type="submit">Se connecter</button>
+    </form>
+    <div class="client-auth-divider"><span>Ou continuer avec</span></div>
+    <button class="google-signin client-auth-provider" type="button" onclick="authProviderSetupNotice('Google')"><span class="google-g" aria-hidden="true">G</span><span>Continuer avec Google</span></button>
+    <button class="apple-signin client-auth-provider" type="button" onclick="authProviderSetupNotice('Apple')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7s1.8.7 3 .7c1.2 0 2-.9 2.7-2.1.9-1.2 1.2-2.5 1.2-2.6-.1 0-2.1-.8-2.1-3.7zM14.5 6.5c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2.1-.5 2.8-1.3z"/></svg><span>Continuer avec Apple</span></button>
+    <div class="client-note">La connexion Google et Apple n’est pas encore activée. Les boutons seront opérationnels après la configuration sécurisée du service d’authentification. Ne communiquez jamais votre mot de passe sur WhatsApp.</div>
    </div>
   </div>
  </div>
@@ -2264,15 +2526,37 @@ function updateCount(){
   void button.offsetWidth;
   button.classList.add("bump");
 }
-function openGoogleAccount(){document.getElementById("googleModal").classList.add("show");showClientTab("home")}
-function closeGoogleAccount(){document.getElementById("googleModal").classList.remove("show")}
+function openGoogleAccount(){
+ const modal=document.getElementById("googleModal");
+ if(!modal)return;
+ if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ modal.classList.add("show");
+ modal.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+ showClientTab("home");
+}
+function closeGoogleAccount(){
+ const modal=document.getElementById("googleModal");
+ if(!modal)return;
+ modal.classList.remove("show");
+ modal.setAttribute("aria-hidden","true");
+ const another=document.querySelector(".delivery-modal.open,.review-modal:not([hidden]),.review-inbox-modal:not([hidden]),#cartModal.show");
+ document.body.style.overflow=another?"hidden":"";
+}
 function showClientTab(tab){
  const tabs={home:"clientTabHome",track:"clientTabTrack",receipts:"clientTabReceipts",login:"clientTabLogin"};
  Object.keys(tabs).forEach(key=>{const b=document.getElementById(tabs[key]);const v=document.getElementById("clientView"+key.charAt(0).toUpperCase()+key.slice(1));if(b){b.classList.toggle("active",key===tab);b.setAttribute("aria-selected",key===tab?"true":"false")}if(v)v.hidden=key!==tab});
  if(tab==="receipts")renderClientOrderReceiptHistory();
 }
 function sendClientTracking(event){event.preventDefault();const f=new FormData(event.target);const reference=String(f.get("reference")||"").trim();const phone=String(f.get("phone")||"").trim();if(!reference||!phone)return;const message=`Bonjour K-Electro 224, je souhaite suivre ma commande.\nRéférence : ${reference}\nTéléphone : ${phone}`;window.open("https://wa.me/224610040507?text="+encodeURIComponent(message),"_blank")}
-function googleSetupNotice(){alert("La connexion Google n’est pas encore activée. Il faut configurer Firebase Authentication ou Google OAuth et un service sécurisé avant de créer des comptes clients.")}
+function submitClientEmailLogin(event){
+ event.preventDefault();
+ const form=event.currentTarget;
+ if(!form.reportValidity()) return;
+ alert("Les champs e-mail et mot de passe sont prêts. La connexion par e-mail n’est pas encore activée sur K-Electro 224. Aucun mot de passe n’a été enregistré ni envoyé.");
+ form.reset();
+}
+function authProviderSetupNotice(provider){alert("La connexion avec "+provider+" n’est pas encore activée sur K-Electro 224. Elle sera disponible après la configuration du service d’authentification sécurisé. Ne partagez jamais votre mot de passe.")}function googleSetupNotice(){authProviderSetupNotice("Google")}
 let confirmedOrderReceipt=null;
 function receiptEscape(value){return String(value??'').replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function createOrderReceipt(form){
@@ -2683,17 +2967,26 @@ const PRODUCT_REVIEWS_KEY='kelectro224_product_reviews_v1';
 let activeReviewProductId=null;
 function getProductReviews(){try{return JSON.parse(localStorage.getItem(PRODUCT_REVIEWS_KEY)||'[]')}catch(e){return []}}
 function saveProductReviews(list){try{localStorage.setItem(PRODUCT_REVIEWS_KEY,JSON.stringify(list));return true}catch(e){return false}}
+function raiseReviewModal(id){
+ const modal=document.getElementById(id);if(!modal)return null;
+ if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ modal.hidden=false;
+ modal.style.zIndex=id==='productReviewModal'?'2147483640':'2147483600';
+ modal.setAttribute('aria-hidden','false');
+ requestAnimationFrame(()=>{const dlg=modal.querySelector('[role="dialog"]');if(dlg){dlg.setAttribute('tabindex','-1');dlg.focus({preventScroll:true});}});
+ return modal;
+}
 function openProductReview(id){
  const product=products.find(p=>Number(p.id)===Number(id));if(!product)return;
  activeReviewProductId=id;
  document.getElementById('reviewProductName').textContent=product.name;
  document.getElementById('productReviewForm').reset();
- document.getElementById('productReviewModal').hidden=false;
+ raiseReviewModal('productReviewModal');
  document.body.style.overflow='hidden';
 }
-function closeProductReview(){document.getElementById('productReviewModal').hidden=true;document.body.style.overflow='';}
-function openReviewInbox(){renderReviewInbox();document.getElementById('reviewInboxModal').hidden=false;document.body.style.overflow='hidden';}
-function closeReviewInbox(){document.getElementById('reviewInboxModal').hidden=true;document.body.style.overflow='';}
+function closeProductReview(){const m=document.getElementById('productReviewModal');m.hidden=true;m.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function openReviewInbox(){renderReviewInbox();raiseReviewModal('reviewInboxModal');document.body.style.overflow='hidden';}
+function closeReviewInbox(){const m=document.getElementById('reviewInboxModal');m.hidden=true;m.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function renderReviewInbox(){
  const list=document.getElementById('reviewInboxList');if(!list)return;
  const productReviews=getProductReviews();
@@ -2735,7 +3028,51 @@ document.getElementById('productReviewForm').addEventListener('submit',event=>{
 });
 <\/script>
 
-</body></html>`);
+
+<style id="ke-espace-client-header-bleu">
+/* Même barre bleue que celle du panier */
+#googleModal > .client-panel > .panelhead,
+#googleModal .client-panel .panelhead{
+  background:linear-gradient(120deg,#063b7a,#0875df)!important;
+  color:#fff!important;
+  border-bottom:0!important;
+}
+#googleModal > .client-panel > .panelhead h2,
+#googleModal .client-panel .panelhead h2{
+  color:#fff!important;
+}
+#googleModal > .client-panel > .panelhead .close,
+#googleModal .client-panel .panelhead .close{
+  color:#fff!important;
+}
+</style>
+
+
+<style id="ke-client-close-match-cart">
+/* La croix de l'Espace Client reprend exactement le style de celle du panier */
+#googleModal .client-panel .panelhead .close{
+  background:#ffffff22!important;
+  color:#fff!important;
+  border:1px solid #ffffff55!important;
+  border-radius:50%!important;
+  width:38px!important;
+  height:38px!important;
+  font-size:23px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+  transition:background .2s,transform .2s!important;
+}
+#googleModal .client-panel .panelhead .close:hover{
+  background:#ffffff3b!important;
+  transform:rotate(90deg)!important;
+}
+</style>
+
+
+
+\n</body></html>`);
  w.document.close();setTimeout(()=>{w.focus();w.print();},400);
 }
 function openCart(){document.getElementById("cartModal").classList.add("show");drawCart()}
@@ -3031,8 +3368,11 @@ function openDeliveryPlanner(fromOrder=false){
   deliveryOpenedFromOrder=!!fromOrder;
   const modal=document.getElementById('deliveryPlanner');
   if(!modal){console.error('Fenêtre Livraison introuvable');return;}
+  /* Déplacer la fenêtre sous body évite les contextes de superposition du panier */
+  if(modal.parentElement!==document.body)document.body.appendChild(modal);
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
+  modal.style.zIndex='2147483647';
   document.body.classList.add('delivery-open');
   document.body.style.overflow='hidden';
   updateDeliveryPreview();
@@ -3045,8 +3385,8 @@ function closeDeliveryPlanner(){
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden','true');
   document.body.classList.remove('delivery-open');
-  const cart=document.getElementById('cartModal');
-  document.body.style.overflow=(cart&&cart.classList.contains('show'))?'hidden':'';
+  const otherOpen=document.querySelector('#googleModal.show,#cartModal.show,.review-modal:not([hidden]),.review-inbox-modal:not([hidden])');
+  document.body.style.overflow=otherOpen?'hidden':'';
 }
 function updateDeliveryPreview(){
   const origin=document.getElementById('deliveryOrigin');
@@ -3741,7 +4081,287 @@ html{scroll-padding-top:calc(var(--ke-site-header-height,100px) + 12px)!importan
 })();
 </script>
 
-</body></html>
+
+<style id="ke-espace-client-header-bleu">
+/* Même barre bleue que celle du panier */
+#googleModal > .client-panel > .panelhead,
+#googleModal .client-panel .panelhead{
+  background:linear-gradient(120deg,#063b7a,#0875df)!important;
+  color:#fff!important;
+  border-bottom:0!important;
+}
+#googleModal > .client-panel > .panelhead h2,
+#googleModal .client-panel .panelhead h2{
+  color:#fff!important;
+}
+#googleModal > .client-panel > .panelhead .close,
+#googleModal .client-panel .panelhead .close{
+  color:#fff!important;
+}
+</style>
+
+
+<style id="ke-client-close-match-cart">
+/* La croix de l'Espace Client reprend exactement le style de celle du panier */
+#googleModal .client-panel .panelhead .close{
+  background:#ffffff22!important;
+  color:#fff!important;
+  border:1px solid #ffffff55!important;
+  border-radius:50%!important;
+  width:38px!important;
+  height:38px!important;
+  font-size:23px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+  transition:background .2s,transform .2s!important;
+}
+#googleModal .client-panel .panelhead .close:hover{
+  background:#ffffff3b!important;
+  transform:rotate(90deg)!important;
+}
+</style>
+
+
+<style id="ke-client-email-login-fields">
+#googleModal .client-email-login{
+ display:grid!important;
+ gap:9px!important;
+ margin:16px 0!important;
+ padding:16px!important;
+ background:#f4f8ff!important;
+ border:1px solid #d9e6f7!important;
+ border-radius:14px!important;
+}
+#googleModal .client-email-login label{
+ display:block!important;
+ margin:2px 0 -5px!important;
+ color:#183451!important;
+ font-size:13px!important;
+ font-weight:700!important;
+}
+#googleModal .client-email-login input{
+ display:block!important;
+ width:100%!important;
+ min-height:48px!important;
+ padding:12px 14px!important;
+ border:1px solid #c8d7e9!important;
+ border-radius:9px!important;
+ background:#fff!important;
+ color:#152238!important;
+ font:inherit!important;
+ box-sizing:border-box!important;
+}
+#googleModal .client-email-login input:focus{
+ outline:2px solid #87baff!important;
+ border-color:#0756b5!important;
+}
+#googleModal .client-email-login .client-primary{
+ width:100%!important;
+ margin-top:5px!important;
+}
+#googleModal .client-auth-divider{
+ display:flex!important;
+ align-items:center!important;
+ gap:10px!important;
+ margin:14px 0!important;
+ color:#718096!important;
+ font-size:12px!important;
+}
+#googleModal .client-auth-divider:before,
+#googleModal .client-auth-divider:after{
+ content:""!important;
+ flex:1!important;
+ height:1px!important;
+ background:#dce5f0!important;
+}
+</style>
+\n</body></html>
+<style id="ke-client-email-login-fields">
+#googleModal .client-email-login{
+ display:grid!important;
+ gap:9px!important;
+ margin:16px 0!important;
+ padding:16px!important;
+ background:#f4f8ff!important;
+ border:1px solid #d9e6f7!important;
+ border-radius:14px!important;
+}
+#googleModal .client-email-login label{
+ display:block!important;
+ margin:2px 0 -5px!important;
+ color:#183451!important;
+ font-size:13px!important;
+ font-weight:700!important;
+}
+#googleModal .client-email-login input{
+ display:block!important;
+ width:100%!important;
+ min-height:48px!important;
+ padding:12px 14px!important;
+ border:1px solid #c8d7e9!important;
+ border-radius:9px!important;
+ background:#fff!important;
+ color:#152238!important;
+ font:inherit!important;
+ box-sizing:border-box!important;
+}
+#googleModal .client-email-login input:focus{
+ outline:2px solid #87baff!important;
+ border-color:#0756b5!important;
+}
+#googleModal .client-email-login .client-primary{
+ width:100%!important;
+ margin-top:5px!important;
+}
+#googleModal .client-auth-divider{
+ display:flex!important;
+ align-items:center!important;
+ gap:10px!important;
+ margin:14px 0!important;
+ color:#718096!important;
+ font-size:12px!important;
+}
+#googleModal .client-auth-divider:before,
+#googleModal .client-auth-divider:after{
+ content:""!important;
+ flex:1!important;
+ height:1px!important;
+ background:#dce5f0!important;
+}
+</style>
+
+<style id="ke-client-email-login-fields">
+#googleModal .client-email-login{display:grid!important;gap:9px!important;margin:16px 0!important;padding:16px!important;background:#f4f8ff!important;border:1px solid #d9e6f7!important;border-radius:14px!important}
+#googleModal .client-email-login label{display:block!important;margin:2px 0 -5px!important;color:#183451!important;font-size:13px!important;font-weight:700!important}
+#googleModal .client-email-login input{display:block!important;width:100%!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #c8d7e9!important;border-radius:9px!important;background:#fff!important;color:#152238!important;font:inherit!important;box-sizing:border-box!important}
+#googleModal .client-email-login input:focus{outline:2px solid #87baff!important;border-color:#0756b5!important}
+#googleModal .client-email-login .client-primary,#googleModal .client-auth-secondary{width:100%!important;margin-top:5px!important}
+#googleModal .client-auth-secondary{min-height:44px;border:1px solid #0756b5;border-radius:10px;background:#fff;color:#0756b5;font-weight:700;padding:10px 14px;cursor:pointer}
+#googleModal .client-auth-forgot{border:0;background:transparent;color:#0756b5;text-decoration:underline;padding:8px;cursor:pointer;font:inherit;font-size:13px}
+#googleModal .client-auth-status{margin:4px 0 0;font-size:13px;line-height:1.45}
+#googleModal .client-signed-in{padding:14px;background:#f1f8f3;border:1px solid #cce8d3;border-radius:12px}
+#googleModal [hidden]{display:none!important}
+</style>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBYoOszJ0kROrR-GChERxCYmf0kyrLjqeI",
+  authDomain: "k-electro-224-fce20.firebaseapp.com",
+  projectId: "k-electro-224-fce20",
+  storageBucket: "k-electro-224-fce20.firebasestorage.app",
+  messagingSenderId: "546392161053",
+  appId: "1:546392161053:web:f3c112e83c14ef0568fff4",
+  measurementId: "G-90B5C8F62Z"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const byId = id => document.getElementById(id);
+function authStatus(message, isError=false) {
+  const node = byId("clientAuthStatus");
+  if (!node) return;
+  node.textContent = message;
+  node.style.color = isError ? "#b42318" : "#176b3a";
+}
+function authError(error) {
+  const map = {
+    "auth/email-already-in-use": "Cette adresse e-mail possède déjà un compte. Connectez-vous.",
+    "auth/invalid-email": "L'adresse e-mail n'est pas valide.",
+    "auth/weak-password": "Le mot de passe doit contenir au moins 6 caractères.",
+    "auth/invalid-credential": "Adresse e-mail ou mot de passe incorrect.",
+    "auth/too-many-requests": "Trop de tentatives. Réessayez plus tard.",
+    "auth/network-request-failed": "Connexion Internet indisponible. Vérifiez votre réseau.",
+    "auth/operation-not-allowed": "Activez la connexion E-mail/Mot de passe dans Firebase.",
+    "auth/unauthorized-domain": "Ajoutez abdelkarimbit.github.io aux domaines autorisés de Firebase."
+  };
+  return map[error?.code] || "Une erreur est survenue. Vérifiez votre connexion et les paramètres Firebase.";
+}
+
+window.submitClientEmailLogin = async function(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  authStatus("Connexion en cours…");
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth, byId("clientLoginEmail").value.trim(), byId("clientLoginPassword").value
+    );
+    if (!result.user.emailVerified) {
+      authStatus("Vérifiez votre adresse e-mail avant d'accéder à votre compte.", true);
+    } else {
+      authStatus("Connexion réussie. Bienvenue dans votre espace client.");
+    }
+  } catch (error) {
+    authStatus(authError(error), true);
+  }
+};
+
+byId("clientCreateAccount")?.addEventListener("click", async () => {
+  const form = byId("clientEmailLoginForm");
+  if (!form?.reportValidity()) return;
+  authStatus("Création du compte…");
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, byId("clientLoginEmail").value.trim(), byId("clientLoginPassword").value
+    );
+    await sendEmailVerification(result.user);
+    authStatus("Compte créé. Consultez votre boîte e-mail pour confirmer votre adresse.");
+  } catch (error) {
+    authStatus(authError(error), true);
+  }
+});
+
+byId("clientForgotPassword")?.addEventListener("click", async () => {
+  const email = byId("clientLoginEmail")?.value.trim();
+  if (!email) {
+    authStatus("Saisissez votre adresse e-mail avant de demander la réinitialisation.", true);
+    byId("clientLoginEmail")?.focus();
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    authStatus("Si un compte existe pour cette adresse, un lien de réinitialisation a été envoyé.");
+  } catch (error) {
+    authStatus(authError(error), true);
+  }
+});
+
+byId("clientSignOut")?.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    authStatus("Vous êtes déconnecté.");
+  } catch (error) {
+    authStatus(authError(error), true);
+  }
+});
+
+onAuthStateChanged(auth, user => {
+  const form = byId("clientEmailLoginForm");
+  const signed = byId("clientSignedInPanel");
+  const signedText = byId("clientSignedInText");
+  if (user) {
+    if (form) form.hidden = true;
+    if (signed) signed.hidden = false;
+    if (signedText) signedText.textContent = "Connecté : " + user.email +
+      (user.emailVerified ? "" : " (adresse à vérifier)");
+  } else {
+    if (form) form.hidden = false;
+    if (signed) signed.hidden = true;
+  }
+});
+</script>
+
+
 <style>
 
 /* K-Electro 224 | Harmonisation responsive multi-écrans */
