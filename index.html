@@ -1660,6 +1660,57 @@ img,svg,video,canvas{max-width:100%}
 }
 </style>
 
+
+<style id="ke224-profile-accordion-and-auth-loader">
+#googleModal .client-profile-modern{
+  padding:0!important;overflow:hidden;background:#fff!important;border:1px solid #d9e5f2!important;
+  border-radius:18px!important;box-shadow:0 12px 30px rgba(18,55,94,.09)!important;color:#17324d!important
+}
+#googleModal .client-profile-toggle{
+  display:flex!important;align-items:center!important;gap:13px!important;width:100%!important;
+  margin:0!important;padding:16px!important;border:0!important;border-radius:17px!important;
+  background:linear-gradient(110deg,#f7fbff,#edf6ff)!important;color:#17324d!important;
+  text-align:left!important;cursor:pointer!important
+}
+#googleModal .client-profile-avatar{
+  width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#0756b5,#1594e8);box-shadow:0 6px 15px rgba(7,86,181,.2)
+}
+#googleModal .client-profile-avatar svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#googleModal .client-profile-summary{display:grid;gap:3px;min-width:0;flex:1}
+#googleModal .client-profile-summary strong{font-size:16px;color:#123b63}
+#googleModal .client-profile-summary small{font-size:12px;font-weight:750;color:#168344}
+#googleModal .client-profile-summary span{font-size:12px;color:#647b91;overflow-wrap:anywhere}
+#googleModal .client-profile-chevron{font-size:26px;color:#0756b5;transition:transform .2s ease}
+#googleModal .client-profile-toggle[aria-expanded="true"] .client-profile-chevron{transform:rotate(180deg)}
+#googleModal .client-profile-details-panel{padding:0 16px 16px}
+#googleModal .client-profile-details-panel[hidden]{display:none!important}
+#googleModal .client-profile-details{display:grid;gap:8px;margin:4px 0 12px!important}
+#googleModal .client-profile-details>div{padding:11px 12px;background:#f8fbff!important;border:1px solid #e1eaf4!important;border-radius:11px!important}
+#googleModal .client-profile-details small{display:block;color:#6a7e92;font-size:11px;margin-bottom:4px}
+#googleModal .client-profile-details strong{display:block;color:#173b5d;font-size:14px;overflow-wrap:anywhere}
+#googleModal .client-profile-message{font-size:12px;line-height:1.5;color:#60758b;margin:8px 0 12px}
+#googleModal .client-profile-details-panel .client-primary{margin-top:4px!important}
+#googleModal .client-profile-toggle:focus-visible{outline:3px solid #8bc4ff;outline-offset:-3px}
+.ke224-auth-loading{
+  position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;
+  padding:22px;background:rgba(9,27,48,.48);backdrop-filter:blur(3px)
+}
+.ke224-auth-loading.is-visible{display:flex}
+.ke224-auth-loading-card{
+  width:min(100%,300px);padding:25px 22px;border-radius:19px;background:#fff;
+  box-shadow:0 18px 55px rgba(0,0,0,.22);text-align:center;color:#17324d
+}
+.ke224-auth-spinner{
+  width:48px;height:48px;margin:0 auto 15px;border:4px solid #dcecff;border-top-color:#0756b5;
+  border-right-color:#1594e8;border-radius:50%;animation:ke224Spin .78s linear infinite
+}
+.ke224-auth-loading-title{font-size:16px;font-weight:800;margin:0 0 5px}
+.ke224-auth-loading-message{font-size:13px;color:#65788b;line-height:1.45;margin:0}
+@keyframes ke224Spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ke224-auth-spinner{animation-duration:2.5s}}
+</style>
+
 </head>
 <body>
 <header>
@@ -2295,7 +2346,7 @@ footer{padding:24px 5%!important}
     <form class="client-email-login client-register-form" id="clientRegisterForm" onsubmit="submitClientRegistration(event)" hidden>
      <div class="client-register-heading">
       <h5>Créer votre compte K-Electro 224</h5>
-      <p>Renseignez les informations ci-dessous pour ouvrir votre espace personnel. Ce formulaire crée uniquement un compte client.</p>
+      <p>Renseignez les informations ci-dessous pour ouvrir votre espace personnel.</p>
      </div>
      <label for="clientRegisterName">Nom et prénom</label>
      <input id="clientRegisterName" name="name" type="text" autocomplete="name" placeholder="Votre nom complet" minlength="2" required>
@@ -2321,19 +2372,28 @@ footer{padding:24px 5%!important}
      <button class="client-auth-secondary" id="clientBackToLogin" type="button">J'ai déjà un compte : me connecter</button>
      <p id="clientRegisterStatus" class="client-auth-status" role="status" aria-live="polite"></p>
     </form>
-    <div id="clientSignedInPanel" class="client-signed-in" hidden>
-     <div class="client-profile-heading">
-      <span class="client-profile-check" aria-hidden="true">✓</span>
-      <div><h5>Mon profil client</h5><p id="clientProfileConnectionState">Connecté</p></div>
+    <section id="clientSignedInPanel" class="client-signed-in client-profile-modern ke224-profile-card-v2" hidden aria-label="Profil client">
+     <button type="button" class="client-profile-toggle" id="clientProfileToggle" aria-expanded="false" aria-controls="clientProfileDetailsPanel">
+      <span class="client-profile-avatar" aria-hidden="true">
+       <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.6-4.1 3.1-6.2 7.5-6.2s6.9 2.1 7.5 6.2"></path></svg>
+      </span>
+      <span class="client-profile-summary">
+       <strong>Mon profil client</strong>
+       <small id="clientProfileConnectionState">Connecté</small>
+       <span id="clientProfileSummaryName">Votre compte K-Electro</span>
+      </span>
+      <span class="client-profile-chevron" aria-hidden="true">⌄</span>
+     </button>
+     <div class="client-profile-details-panel" id="clientProfileDetailsPanel" hidden>
+      <div class="client-profile-details">
+       <div><small>Nom complet</small><strong id="clientProfileName">À renseigner</strong></div>
+       <div><small>Adresse e-mail</small><strong id="clientProfileEmail">À renseigner</strong></div>
+       <div><small>Téléphone</small><strong id="clientProfilePhone">À renseigner</strong></div>
+      </div>
+      <p id="clientSignedInText" class="client-profile-message"></p>
+      <button class="client-primary" id="clientSignOut" type="button">Se déconnecter</button>
      </div>
-     <div class="client-profile-details">
-      <div><small>Nom complet</small><strong id="clientProfileName">À renseigner</strong></div>
-      <div><small>Adresse e-mail</small><strong id="clientProfileEmail">À renseigner</strong></div>
-      <div><small>Téléphone</small><strong id="clientProfilePhone">À renseigner</strong></div>
-     </div>
-     <p id="clientSignedInText" class="client-profile-message"></p>
-     <button class="client-primary" id="clientSignOut" type="button">Se déconnecter</button>
-    </div>
+    </section>
     <div class="client-auth-divider"><span>Ou continuer avec</span></div>
     <button class="google-signin client-auth-provider" type="button" onclick="authProviderSetupNotice('Google')"><span class="google-g" aria-hidden="true">G</span><span>Continuer avec Google</span></button>
     <button class="apple-signin client-auth-provider" type="button" onclick="authProviderSetupNotice('Apple')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7s1.8.7 3 .7c1.2 0 2-.9 2.7-2.1.9-1.2 1.2-2.5 1.2-2.6-.1 0-2.1-.8-2.1-3.7zM14.5 6.5c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2.1-.5 2.8-1.3z"/></svg><span>Continuer avec Apple</span></button>
@@ -2698,11 +2758,7 @@ function generateOrderReceiptPDF(){
  const lines=r.items.map(item=>`<tr><td>${receiptEscape(item.name)}</td><td>${item.quantity}</td><td>${item.unitPrice>0?(item.unitPrice*item.quantity).toLocaleString('fr-FR')+' GNF':'À confirmer'}</td></tr>`).join('');
  w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Bon de commande ${receiptEscape(r.reference)}</title><style>
  @page{size:A4;margin:18mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#183b60;margin:0;padding:26px;background:#f3f7fc}.sheet{max-width:760px;margin:15px auto;background:#fff;border:1px solid #dce7f2;border-radius:18px;overflow:hidden}.head{padding:28px 32px;background:linear-gradient(120deg,#063b7a,#0875df);color:#fff}.brand{font-size:21px;font-weight:900}.head small{display:block;margin-top:18px;letter-spacing:1.5px;opacity:.85}.ref{font-size:22px;font-weight:900;margin-top:7px}.content{padding:28px 32px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}.meta div{padding:12px;background:#f5f8fc;border-radius:9px;font-size:12px}.meta b{display:block;margin-bottom:5px;color:#6b7f95;font-size:10px;text-transform:uppercase}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:12px 8px;text-align:left;border-bottom:1px solid #e6edf5}th{color:#6c8095;font-size:10px;text-transform:uppercase}.status{margin-top:22px;padding:15px;border-radius:10px;background:#fff7e8;color:#80551b;font-size:12px;line-height:1.6}.foot{padding:18px 32px;border-top:1px solid #e6edf5;color:#7b8da0;font-size:10px;line-height:1.6}.print{display:block;margin:18px auto;padding:12px 20px;background:#0756b5;color:white;border:0;border-radius:9px;font-weight:800;cursor:pointer}@media print{body{background:white;padding:0}.sheet{margin:0 auto;border:0}.print{display:none}}
- </style></head><body><article class="sheet"><header class="head"><div class="brand">K-Electro <span style="color:#ffdc35">224</span></div><small>RÉCAPITULATIF DE COMMANDE</small><div class="ref">${receiptEscape(r.reference)}</div></header><section class="content"><div class="meta"><div><b>Client</b>${receiptEscape(r.customer)}<br>${receiptEscape(r.phone)}</div><div><b>Date de la demande</b>${receiptEscape(r.date)}</div><div><b>Adresse de livraison</b>${receiptEscape(r.address)}</div><div><b>Moyen de paiement choisi</b>${receiptEscape(r.payment)}</div></div><table><thead><tr><th>Article</th><th>Qté</th><th>Montant</th></tr></thead><tbody>${lines}</tbody></table><div class="status"><b>Statut : demande transmise, confirmation en attente.</b><br>La disponibilité des articles, les prix définitifs et les frais de livraison doivent être confirmés par K-Electro 224 sur WhatsApp. Ce document est un récapitulatif de demande, pas une facture ni une preuve de paiement.</div></section><footer class="foot">K-Electro 224 · WhatsApp : +224 610 04 05 07<br>Conservez ce document pour retrouver la référence de votre demande.
-<div class="ke-admin-entry" style="text-align:center;padding:14px 10px 22px;font-size:12px">
-  <a href="admin.html" style="color:#64748b;text-decoration:underline">Accès administrateur</a>
-</div>
-</footer></article><button class="print" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+ </style></head><body><article class="sheet"><header class="head"><div class="brand">K-Electro <span style="color:#ffdc35">224</span></div><small>RÉCAPITULATIF DE COMMANDE</small><div class="ref">${receiptEscape(r.reference)}</div></header><section class="content"><div class="meta"><div><b>Client</b>${receiptEscape(r.customer)}<br>${receiptEscape(r.phone)}</div><div><b>Date de la demande</b>${receiptEscape(r.date)}</div><div><b>Adresse de livraison</b>${receiptEscape(r.address)}</div><div><b>Moyen de paiement choisi</b>${receiptEscape(r.payment)}</div></div><table><thead><tr><th>Article</th><th>Qté</th><th>Montant</th></tr></thead><tbody>${lines}</tbody></table><div class="status"><b>Statut : demande transmise, confirmation en attente.</b><br>La disponibilité des articles, les prix définitifs et les frais de livraison doivent être confirmés par K-Electro 224 sur WhatsApp. Ce document est un récapitulatif de demande, pas une facture ni une preuve de paiement.</div></section><footer class="foot">K-Electro 224 · WhatsApp : +224 610 04 05 07<br>Conservez ce document pour retrouver la référence de votre demande.</footer></article><button class="print" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
 <style>
 /* Version compacte et harmonisée des trois accès du pied de page */
 .footer-tools{padding:16px 4% 18px!important;background:linear-gradient(180deg,#f6f9fe,#edf4fc)!important}
@@ -3126,7 +3182,116 @@ document.getElementById('productReviewForm').addEventListener('submit',event=>{
 
 
 
-\n</body></html>`);
+\n
+<style id="ke224-final-profile-v2">
+/* Profile card: final overrides intentionally follow every legacy stylesheet. */
+#googleModal #clientSignedInPanel.ke224-profile-card-v2{
+  display:block!important;
+  padding:0!important;
+  margin:14px 0!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border:1px solid #d8e4f1!important;
+  border-radius:18px!important;
+  box-shadow:0 10px 28px rgba(20,53,86,.10)!important;
+  color:#17324d!important;
+}
+#googleModal #clientSignedInPanel.ke224-profile-card-v2[hidden]{display:none!important}
+#googleModal #clientProfileToggle{
+  appearance:none!important;-webkit-appearance:none!important;
+  width:100%!important;min-height:88px!important;
+  display:grid!important;grid-template-columns:52px minmax(0,1fr) 22px!important;
+  align-items:center!important;gap:13px!important;
+  padding:17px 16px!important;margin:0!important;
+  border:0!important;border-radius:0!important;
+  background:linear-gradient(115deg,#f2f8ff 0%,#fff 100%)!important;
+  color:#17324d!important;text-align:left!important;
+  box-shadow:none!important;cursor:pointer!important;
+}
+#googleModal #clientProfileToggle:focus-visible{
+  outline:3px solid #76b7f4!important;outline-offset:-4px!important
+}
+#googleModal .client-profile-avatar{
+  width:52px!important;height:52px!important;min-width:52px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:50%!important;background:#0756b5!important;
+  box-shadow:0 5px 14px rgba(7,86,181,.20)!important;
+}
+#googleModal .client-profile-avatar svg{
+  display:block!important;width:26px!important;height:26px!important;
+  fill:none!important;stroke:#fff!important;stroke-width:1.9!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#googleModal .client-profile-summary{
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+  min-width:0!important;text-align:left!important;
+}
+#googleModal .client-profile-summary strong{
+  display:block!important;margin:0!important;padding:0!important;
+  color:#123b63!important;font-size:16px!important;font-weight:800!important;line-height:1.25!important;
+}
+#googleModal .client-profile-summary small{
+  display:block!important;margin:0!important;padding:0!important;
+  color:#16834a!important;font-size:12px!important;font-weight:750!important;line-height:1.3!important;
+}
+#googleModal #clientProfileSummaryName{
+  display:block!important;margin:0!important;padding:0!important;
+  color:#647b91!important;font-size:12px!important;font-weight:500!important;
+  overflow-wrap:anywhere!important;line-height:1.35!important;
+}
+#googleModal .client-profile-chevron{
+  display:block!important;color:#0756b5!important;font-size:23px!important;
+  line-height:1!important;transition:transform .2s ease!important;
+}
+#googleModal #clientProfileToggle[aria-expanded="true"] .client-profile-chevron{
+  transform:rotate(180deg)!important
+}
+#googleModal #clientProfileDetailsPanel{
+  display:block!important;padding:0 16px 16px!important;
+  background:#fff!important;border-top:1px solid #edf2f7!important;
+}
+#googleModal #clientProfileDetailsPanel[hidden]{display:none!important}
+#googleModal #clientProfileDetailsPanel .client-profile-details{
+  display:grid!important;grid-template-columns:1fr!important;gap:8px!important;
+  margin:14px 0 12px!important;padding:0!important;
+}
+#googleModal #clientProfileDetailsPanel .client-profile-details>div{
+  display:block!important;min-width:0!important;padding:11px 12px!important;
+  background:#f7faff!important;border:1px solid #e2ebf5!important;
+  border-radius:11px!important;box-shadow:none!important;
+}
+#googleModal #clientProfileDetailsPanel .client-profile-details small{
+  display:block!important;margin:0 0 4px!important;padding:0!important;
+  color:#718398!important;font-size:11px!important;font-weight:500!important;
+}
+#googleModal #clientProfileDetailsPanel .client-profile-details strong{
+  display:block!important;margin:0!important;padding:0!important;
+  color:#173b5d!important;font-size:14px!important;font-weight:750!important;
+  line-height:1.4!important;overflow-wrap:anywhere!important;
+}
+#googleModal #clientProfileDetailsPanel .client-profile-message{
+  margin:10px 0 12px!important;color:#61758a!important;
+  font-size:12px!important;line-height:1.5!important;
+}
+#googleModal #clientProfileDetailsPanel #clientSignOut{
+  width:100%!important;margin:0!important;
+}
+@media(min-width:520px){
+  #googleModal #clientProfileDetailsPanel .client-profile-details{
+    grid-template-columns:1fr 1fr!important;
+  }
+  #googleModal #clientProfileDetailsPanel .client-profile-details>div:first-child{
+    grid-column:1/-1!important;
+  }
+}
+/* Full-screen wait state used while Firebase signs in or creates an account. */
+.ke224-auth-loading{z-index:2147483647!important}
+.ke224-auth-loading.is-visible{display:flex!important}
+.ke224-auth-loading-card{border:1px solid #e1eaf4!important}
+.ke224-auth-spinner{will-change:transform}
+</style>
+
+</body></html>`);
  w.document.close();setTimeout(()=>{w.focus();w.print();},400);
 }
 function openCart(){document.getElementById("cartModal").classList.add("show");drawCart()}
@@ -4417,7 +4582,31 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+
 const byId = id => document.getElementById(id);
+
+function setAuthLoading(active, message = "Veuillez patienter…") {
+  let overlay = byId("ke224AuthLoading");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "ke224AuthLoading";
+    overlay.className = "ke224-auth-loading";
+    overlay.setAttribute("role", "status");
+    overlay.setAttribute("aria-live", "polite");
+    overlay.innerHTML = `
+      <div class="ke224-auth-loading-card">
+        <div class="ke224-auth-spinner" aria-hidden="true"></div>
+        <p class="ke224-auth-loading-title">K-Electro 224</p>
+        <p class="ke224-auth-loading-message" id="ke224AuthLoadingMessage"></p>
+      </div>`;
+    document.body.appendChild(overlay);
+  }
+  const messageNode = byId("ke224AuthLoadingMessage");
+  if (messageNode) messageNode.textContent = message;
+  overlay.classList.toggle("is-visible", !!active);
+  document.body.style.overflow = active ? "hidden" : "";
+}
+
 function authStatus(message, isError=false) {
   const node = byId("clientAuthStatus");
   if (!node) return;
@@ -4442,7 +4631,10 @@ window.submitClientEmailLogin = async function(event) {
   event.preventDefault();
   const form = event.currentTarget;
   if (!form.reportValidity()) return;
+  const submit = form.querySelector('button[type="submit"]');
+  if (submit) submit.disabled = true;
   authStatus("Connexion en cours…");
+  setAuthLoading(true, "Connexion à votre espace client en cours…");
   try {
     const result = await signInWithEmailAndPassword(
       auth, byId("clientLoginEmail").value.trim(), byId("clientLoginPassword").value
@@ -4454,6 +4646,9 @@ window.submitClientEmailLogin = async function(event) {
     }
   } catch (error) {
     authStatus(authError(error), true);
+  } finally {
+    setAuthLoading(false);
+    if (submit) submit.disabled = false;
   }
 };
 
@@ -4477,6 +4672,15 @@ byId("clientBackToLogin")?.addEventListener("click", () => {
   if (email && byId("clientLoginEmail")) byId("clientLoginEmail").value = email;
   setClientAuthView("login");
   byId("clientLoginPassword")?.focus();
+});
+
+byId("clientProfileToggle")?.addEventListener("click", () => {
+  const toggle = byId("clientProfileToggle");
+  const details = byId("clientProfileDetailsPanel");
+  if (!toggle || !details) return;
+  const expanded = toggle.getAttribute("aria-expanded") === "true";
+  toggle.setAttribute("aria-expanded", String(!expanded));
+  details.hidden = expanded;
 });
 
 function showAccountCreatedModal(name, email) {
@@ -4525,6 +4729,7 @@ window.submitClientRegistration = async function(event) {
   submit.disabled = true;
   status.textContent = "Création de votre compte en cours…";
   status.style.color = "#176b3a";
+  setAuthLoading(true, "Création sécurisée de votre compte…");
   try {
     const result = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(result.user, { displayName: name });
@@ -4539,6 +4744,7 @@ window.submitClientRegistration = async function(event) {
     status.textContent = authError(error);
     status.style.color = "#b42318";
   } finally {
+    setAuthLoading(false);
     submit.disabled = false;
   }
 };
@@ -4573,6 +4779,10 @@ onAuthStateChanged(auth, user => {
   const socialDivider = document.querySelector("#clientViewLogin .client-auth-divider");
   const socialButtons = document.querySelectorAll("#clientViewLogin .client-auth-provider");
   if (user) {
+    const profileToggle = byId("clientProfileToggle");
+    const profileDetails = byId("clientProfileDetailsPanel");
+    if (profileToggle) profileToggle.setAttribute("aria-expanded", "false");
+    if (profileDetails) profileDetails.hidden = true;
     if (login) login.hidden = true;
     if (register) register.hidden = true;
     if (signed) signed.hidden = false;
@@ -4584,6 +4794,7 @@ onAuthStateChanged(auth, user => {
     const email = user.email || saved.email || "";
     const phone = saved.phone || "Non renseigné";
     if (byId("clientProfileName")) byId("clientProfileName").textContent = name;
+    if (byId("clientProfileSummaryName")) byId("clientProfileSummaryName").textContent = name;
     if (byId("clientProfileEmail")) byId("clientProfileEmail").textContent = email;
     if (byId("clientProfilePhone")) byId("clientProfilePhone").textContent = phone;
     if (byId("clientProfileConnectionState")) byId("clientProfileConnectionState").textContent = user.emailVerified ? "Connecté · e-mail vérifié" : "Connecté · e-mail à vérifier";
