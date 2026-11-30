@@ -1711,6 +1711,72 @@ img,svg,video,canvas{max-width:100%}
 @media(prefers-reduced-motion:reduce){.ke224-auth-spinner{animation-duration:2.5s}}
 </style>
 
+
+<style id="ke224-client-account-redesign">
+#googleModal .client-panel{width:min(760px,calc(100vw - 20px))!important;background:#f5f8fc!important}
+#googleModal .client-hero{padding:22px 22px 17px!important;background:linear-gradient(130deg,#eaf4ff,#fff)!important}
+#googleModal .client-hero h3{font-size:26px!important}
+#googleModal .client-tabs.ke224-account-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;padding:14px 16px 0!important}
+#googleModal .ke224-account-tabs .client-tab{min-height:46px!important;border-radius:12px!important;font-size:12px!important;white-space:normal!important}
+#googleModal .ke224-account-view{padding:16px!important}
+#googleModal .ke224-account-view .client-card{padding:18px!important;border-radius:17px!important}
+#googleModal .ke224-account-welcome{background:linear-gradient(135deg,#0756b5,#087fe0)!important;color:#fff!important;border:0!important}
+#googleModal .ke224-account-welcome h4,#googleModal .ke224-account-welcome p{color:#fff!important}
+#googleModal .ke224-welcome-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#googleModal .ke224-account-kicker{display:block;font-size:10px;font-weight:900;letter-spacing:1.3px;color:#65b7ff;margin-bottom:6px}
+#googleModal .ke224-account-welcome .ke224-account-kicker{color:#c8e6ff}
+#googleModal .ke224-welcome-top h4{font-size:21px!important;margin:0 0 6px!important}
+#googleModal .ke224-welcome-top p{font-size:13px!important;opacity:.9}
+#googleModal .ke224-welcome-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#ffffff22;color:#fff;font-size:24px;flex:0 0 auto}
+#googleModal .ke224-account-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+#googleModal .ke224-account-stats div{padding:12px 10px;border:1px solid #ffffff38;background:#ffffff16;border-radius:12px;min-width:0}
+#googleModal .ke224-account-stats strong{display:block;font-size:18px;color:#fff;overflow-wrap:anywhere}
+#googleModal .ke224-account-stats span{display:block;font-size:10px;color:#e5f3ff;margin-top:3px}
+#googleModal .ke224-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+#googleModal .ke224-section-heading h4{margin:0 0 4px!important;font-size:16px!important}
+#googleModal .ke224-section-heading p{margin:0!important}
+#googleModal .ke224-section-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#eaf3ff;color:#0756b5;font-size:22px;flex:0 0 auto}
+#googleModal .ke224-order-list{display:grid;gap:9px}
+#googleModal .ke224-order-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #e5edf6;border-radius:12px;background:#fff}
+#googleModal .ke224-order-item strong{display:block;font-size:12px;color:#183b60;overflow-wrap:anywhere}
+#googleModal .ke224-order-item small{display:block;font-size:11px;color:#75869a;margin-top:4px}
+#googleModal .ke224-order-item button{border:1px solid #cbdcf0;background:#f3f8ff;color:#0756b5;border-radius:9px;padding:9px 11px;font-weight:800;font-size:11px;white-space:nowrap}
+#googleModal .ke224-order-empty{padding:22px 14px;text-align:center;border:1px dashed #cbd9e8;border-radius:12px;background:#f9fbfe}
+#googleModal .ke224-order-empty strong{display:block;color:#23496d;margin-bottom:5px}
+#googleModal .ke224-order-empty p{font-size:12px;margin:0 0 12px}
+#googleModal .ke224-order-empty button{border:0;background:#0756b5;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800}
+#googleModal .ke224-account-quicklinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#googleModal .ke224-account-quicklinks button{display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-items:center;text-align:left;padding:13px;border:1px solid #e2eaf3;border-radius:14px;background:#fff;color:#183b60}
+#googleModal .ke224-account-quicklinks button>span{grid-row:span 2;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#eaf3ff;color:#0756b5;font-size:19px}
+#googleModal .ke224-account-quicklinks b{font-size:12px}
+#googleModal .ke224-account-quicklinks small{font-size:10px;color:#78899a;margin-top:3px}
+#googleModal .ke224-return-form{gap:12px}
+#googleModal .ke224-return-form select,#googleModal .ke224-return-form textarea{width:100%;padding:12px;border:1px solid #d4e0ec;border-radius:11px;background:#fff;color:#20384f;font:inherit}
+#googleModal .ke224-coordinate-list{display:grid;gap:10px;margin:15px 0}
+#googleModal .ke224-coordinate-list>div{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e5edf6;border-radius:12px;background:#fbfdff;min-width:0}
+#googleModal .ke224-coordinate-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eaf3ff;color:#0756b5;font-weight:900;flex:0 0 auto}
+#googleModal .ke224-coordinate-list small{display:block;color:#7a8998;font-size:10px;margin-bottom:3px}
+#googleModal .ke224-coordinate-list strong{display:block;color:#183b60;font-size:13px;overflow-wrap:anywhere}
+#googleModal .ke224-profile-overview-head{display:flex;align-items:center;gap:14px}
+#googleModal .ke224-profile-big-avatar{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#0756b5,#1594e8);flex:0 0 auto}
+#googleModal .ke224-profile-big-avatar svg{width:31px;height:31px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#googleModal .ke224-profile-overview h4{margin:0 0 4px!important;font-size:19px!important;color:#183b60}
+#googleModal .ke224-profile-overview p{margin:0!important}
+#googleModal .ke224-profile-actions{display:grid;gap:9px;margin-top:17px}
+#googleModal .ke224-profile-actions .client-primary{margin:0}
+@media(max-width:480px){
+ #googleModal .client-tabs.ke224-account-tabs{gap:5px!important;padding:10px 9px 0!important}
+ #googleModal .ke224-account-tabs .client-tab{padding:9px 3px!important;font-size:10px!important;min-height:43px!important}
+ #googleModal .ke224-account-view{padding:11px!important}
+ #googleModal .ke224-account-view .client-card{padding:14px!important}
+ #googleModal .ke224-welcome-top h4{font-size:18px!important}
+ #googleModal .ke224-account-stats{gap:6px}
+ #googleModal .ke224-account-stats div{padding:10px 7px}
+ #googleModal .ke224-account-stats strong{font-size:15px}
+ #googleModal .ke224-account-quicklinks{grid-template-columns:1fr}
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -2290,40 +2356,75 @@ footer{padding:24px 5%!important}
  <div class="panel client-panel">
   <div class="panelhead"><h2 id="googleTitle">Espace client</h2><button class="close" type="button" onclick="closeGoogleAccount()" aria-label="Fermer">×</button></div>
   <div class="client-hero"><div class="eyebrow">Bienvenue chez K-Electro 224</div><h3>Votre espace, en toute simplicité.</h3><p>Retrouvez les accès utiles pour vos commandes et contactez notre équipe en quelques secondes.</p><button class="client-login-cta" type="button" onclick="showClientTab('login')">Se connecter / Créer un compte <span aria-hidden="true">→</span></button></div>
-  <div class="client-tabs" role="tablist" aria-label="Navigation espace client">
-   <button class="client-tab" id="clientTabLogin" type="button" role="tab" aria-selected="false" onclick="showClientTab('login')">Se connecter</button>
-   <button class="client-tab active" id="clientTabHome" type="button" role="tab" aria-selected="true" onclick="showClientTab('home')">Accueil</button>
-   <button class="client-tab" id="clientTabTrack" type="button" role="tab" aria-selected="false" onclick="showClientTab('track')">Suivi commande</button>
-   <button class="client-tab" id="clientTabReceipts" type="button" role="tab" aria-selected="false" onclick="showClientTab('receipts')">Mes bons</button>
+  <div class="client-tabs ke224-account-tabs" role="tablist" aria-label="Navigation espace client">
+   <button class="client-tab active" id="clientTabOrders" type="button" role="tab" aria-selected="true" onclick="showClientTab('orders')">Commandes</button>
+   <button class="client-tab" id="clientTabReturns" type="button" role="tab" aria-selected="false" onclick="showClientTab('returns')">Retours</button>
+   <button class="client-tab" id="clientTabCoordinates" type="button" role="tab" aria-selected="false" onclick="showClientTab('coordinates')">Mes coordonnées</button>
+   <button class="client-tab" id="clientTabProfile" type="button" role="tab" aria-selected="false" onclick="showClientTab('profile')">Mon profil</button>
   </div>
-  <div class="client-view" id="clientViewHome">
-   <div class="client-card"><h4>Bonjour et bienvenue !</h4><p>Vous pouvez consulter les informations de suivi, retrouver le catalogue ou joindre directement notre service client.</p>
-    <div class="client-actions">
-     <button class="client-action" type="button" onclick="showClientTab('track')"><span class="client-ico">⌕</span><span>Mon suivi de commande</span></button>
-     <button class="client-action" type="button" onclick="showClientTab('receipts')"><span class="client-ico">▤</span><span>Historique de mes bons</span></button>
-     <button class="client-action" type="button" onclick="closeGoogleAccount();document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})"><span class="client-ico">▦</span><span>Découvrir les produits</span></button>
-     <button class="client-action" type="button" onclick="closeGoogleAccount();openCart()"><span class="client-ico">🛒</span><span>Voir mon panier</span></button>
-     <button class="client-action" type="button" onclick="window.open('https://wa.me/224610040507?text='+encodeURIComponent('Bonjour K-Electro 224, j’ai besoin d’assistance concernant ma commande.'),'_blank')"><span class="client-ico">✆</span><span>Contacter l’assistance</span></button>
+  <div class="client-view ke224-account-view" id="clientViewOrders">
+   <section class="client-card ke224-account-welcome">
+    <div class="ke224-welcome-top"><div><span class="ke224-account-kicker">MON ESPACE PERSONNEL</span><h4>Bienvenue chez K-Electro 224</h4><p>Retrouvez ici vos commandes et vos informations en quelques secondes.</p></div><span class="ke224-welcome-icon" aria-hidden="true">▤</span></div>
+    <div class="ke224-account-stats">
+     <div><strong id="ke224OrderCount">0</strong><span>Commande(s)</span></div>
+     <div><strong id="ke224ItemCount">0</strong><span>Article(s)</span></div>
+     <div><strong id="ke224LastOrder">—</strong><span>Dernière commande</span></div>
     </div>
+   </section>
+   <section class="client-card"><div class="ke224-section-heading"><div><h4>Mes commandes</h4><p>Consultez vos bons de commande enregistrés sur cet appareil.</p></div><span class="ke224-section-icon">▣</span></div>
+    <div id="clientOrderReceiptHistoryList" class="ke224-order-list"></div>
+    <div class="client-note">Les commandes envoyées par WhatsApp ne sont pas encore synchronisées automatiquement. Les bons créés sur cet appareil apparaissent ici.</div>
+   </section>
+   <div class="ke224-account-quicklinks">
+    <button type="button" onclick="showClientTab('returns')"><span>↩</span><b>Demander un retour</b><small>Une question sur un article ?</small></button>
+    <button type="button" onclick="showClientTab('coordinates')"><span>⌖</span><b>Mes coordonnées</b><small>Vérifier mes informations</small></button>
    </div>
-   <div class="client-card review-inbox-shortcut"><h4>Boîte de réception des avis</h4><p>Consultez les commentaires et notes laissés par les clients sur les produits.</p><button class="client-primary" type="button" onclick="openReviewInbox()">Consulter les avis reçus</button><small class="review-storage-note">Les avis sont enregistrés sur ce navigateur uniquement.</small></div>
-  <div class="client-card"><h4>Comment fonctionne votre commande ?</h4><p>Après l’envoi de votre panier sur WhatsApp, notre équipe confirme le prix, la disponibilité, la livraison et le paiement avec vous.</p><span class="client-status">● Confirmation par WhatsApp</span></div>
+  </div>
+  <div class="client-view ke224-account-view" id="clientViewReturns" hidden>
+   <section class="client-card"><div class="ke224-section-heading"><div><h4>Retours et assistance</h4><p>Faites une demande concernant un article ou une commande.</p></div><span class="ke224-section-icon">↩</span></div>
+    <form class="client-form ke224-return-form" onsubmit="sendClientReturnRequest(event)">
+     <label>Référence de commande<input name="reference" required placeholder="Ex. KE224-20261130-AB12"></label>
+     <label>Article concerné<input name="product" placeholder="Nom de l'article (facultatif)"></label>
+     <label>Motif de votre demande<select name="reason" required><option value="">Choisir un motif</option><option>Article défectueux</option><option>Article non conforme</option><option>Article manquant</option><option>Erreur dans la commande</option><option>Autre demande</option></select></label>
+     <label>Explication<textarea name="details" rows="3" placeholder="Décrivez brièvement votre demande…"></textarea></label>
+     <button class="client-primary" type="submit">Envoyer ma demande</button>
+    </form>
+    <div class="client-note">Votre demande sera transmise à notre équipe par WhatsApp. Le retour sera confirmé après vérification de la commande.</div>
+   </section>
+  </div>
+  <div class="client-view ke224-account-view" id="clientViewCoordinates" hidden>
+   <section class="client-card"><div class="ke224-section-heading"><div><h4>Mes coordonnées</h4><p>Les informations associées à votre compte K-Electro.</p></div><span class="ke224-section-icon">⌖</span></div>
+    <div class="ke224-coordinate-list">
+     <div><span class="ke224-coordinate-icon">♙</span><span><small>Nom complet</small><strong id="ke224CoordinatesName">Connectez-vous pour afficher votre nom</strong></span></div>
+     <div><span class="ke224-coordinate-icon">@</span><span><small>Adresse e-mail</small><strong id="ke224CoordinatesEmail">Non renseignée</strong></span></div>
+     <div><span class="ke224-coordinate-icon">☎</span><span><small>Téléphone</small><strong id="ke224CoordinatesPhone">Non renseigné</strong></span></div>
+    </div>
+    <div class="client-note">Le nom et l’e-mail proviennent de votre compte Firebase. Le téléphone est celui enregistré lors de l’inscription sur cet appareil. Pour le modifier ou le faire synchroniser sur plusieurs appareils, contactez notre assistance.</div>
+    <button type="button" class="client-primary" onclick="window.open('https://wa.me/224610040507?text='+encodeURIComponent('Bonjour K-Electro 224, je souhaite mettre à jour mes coordonnées client.'),'_blank')">Demander une mise à jour</button>
+   </section>
+  </div>
+  <div class="client-view ke224-account-view" id="clientViewProfile" hidden>
+   <section class="client-card ke224-profile-overview">
+    <div class="ke224-profile-overview-head"><span class="ke224-profile-big-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c.6-4.1 3.1-6.2 7.5-6.2s6.9 2.1 7.5 6.2"></path></svg></span><div><span class="ke224-account-kicker">COMPTE K-ELECTRO</span><h4 id="ke224ProfileDisplayName">Mon profil</h4><p id="ke224ProfileDisplayState">Connectez-vous pour accéder à votre profil.</p></div></div>
+    <div class="ke224-profile-actions">
+     <button class="client-primary" type="button" onclick="showClientTab('login')">Se connecter / Créer un compte</button>
+     <button class="client-auth-secondary" type="button" id="ke224ProfileSignOut" onclick="document.getElementById('clientSignOut')?.click()" hidden>Se déconnecter</button>
+    </div>
+   </section>
+   <section class="client-card"><h4>Besoin d’aide ?</h4><p>Notre équipe peut vous accompagner pour vos commandes, retours et informations de compte.</p><button class="client-primary" type="button" onclick="window.open('https://wa.me/224610040507?text='+encodeURIComponent('Bonjour K-Electro 224, j’ai besoin d’aide concernant mon compte client.'),'_blank')">Contacter K-Electro 224</button></section>
   </div>
   <div class="client-view" id="clientViewTrack" hidden>
    <div class="client-card"><h4>Suivre une commande</h4><p>Indiquez la référence de votre commande et le numéro utilisé lors de l’achat. Notre équipe vous répondra sur WhatsApp.</p>
     <form class="client-form" onsubmit="sendClientTracking(event)">
-     <label>Référence de commande<input name="reference" required placeholder="Ex. KE-2026-001"></label>
+     <label>Référence de commande<input name="reference" required placeholder="Ex. KE224-20261130-AB12"></label>
      <label>Numéro de téléphone<input name="phone" type="tel" required placeholder="+224 ..."></label>
      <button class="client-primary" type="submit">Demander le suivi sur WhatsApp</button>
     </form>
-    <div class="client-note">Le suivi n’est pas encore automatisé. Cette demande ouvre WhatsApp pour permettre à notre équipe de vérifier manuellement votre commande.</div>
+    <div class="client-note">Le suivi est traité par notre équipe après vérification de votre demande.</div>
    </div>
   </div>
   <div class="client-view" id="clientViewReceipts" hidden>
-   <div class="client-card"><h4>Historique de mes bons de commande</h4><p>Retrouvez ici les récapitulatifs enregistrés sur ce navigateur. Sélectionnez un bon pour le consulter ou télécharger son PDF.</p>
-    <div id="clientOrderReceiptHistoryList"></div>
-    <div class="client-note">L’historique est conservé sur cet appareil. Pour retrouver un bon sur un autre appareil, utilisez le lien de consultation que vous avez copié après la commande.</div>
-   </div>
+   <div class="client-card"><h4>Historique de mes bons de commande</h4><div id="clientOrderReceiptHistoryListLegacy"></div></div>
   </div>
   <div class="client-view" id="clientViewLogin" hidden>
    <div class="client-card client-auth-card">
@@ -2395,9 +2496,9 @@ footer{padding:24px 5%!important}
      </div>
     </section>
     <div class="client-auth-divider"><span>Ou continuer avec</span></div>
-    <button id="clientGoogleSignIn" class="google-signin client-auth-provider" type="button"><span class="google-g" aria-hidden="true">G</span><span>Continuer avec Google</span></button>
-    <button id="clientAppleSignIn" class="apple-signin client-auth-provider" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7s1.8.7 3 .7c1.2 0 2-.9 2.7-2.1.9-1.2 1.2-2.5 1.2-2.6-.1 0-2.1-.8-2.1-3.7zM14.5 6.5c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2.1-.5 2.8-1.3z"/></svg><span>Continuer avec Apple</span></button>
-    <div class="client-note">Connexion sécurisée avec Google ou Apple. Selon votre appareil, une page de validation peut s’ouvrir puis vous ramener automatiquement à la boutique.</div>
+    <button class="google-signin client-auth-provider" id="clientGoogleSignIn" type="button" onclick="signInWithProvider('google')"><span class="google-g" aria-hidden="true">G</span><span>Continuer avec Google</span></button>
+    <button class="apple-signin client-auth-provider" id="clientAppleSignIn" type="button" onclick="signInWithProvider('apple')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7s1.8.7 3 .7c1.2 0 2-.9 2.7-2.1.9-1.2 1.2-2.5 1.2-2.6-.1 0-2.1-.8-2.1-3.7zM14.5 6.5c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2.1-.5 2.8-1.3z"/></svg><span>Continuer avec Apple</span></button>
+    <div class="client-note" id="clientProviderHelp">Connexion Google ou Apple via Firebase. Si un fournisseur refuse la connexion, vérifiez qu’il est activé et correctement configuré dans Firebase Authentication.</div>
    </div>
   </div>
  </div>
@@ -2643,7 +2744,9 @@ function openGoogleAccount(){
  modal.classList.add("show");
  modal.setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";
- showClientTab("home");
+ // Ouvrir systématiquement sur le tableau de bord client.
+ // "home" n'est pas une rubrique déclarée et masquait toutes les vues.
+ showClientTab("orders");
 }
 function closeGoogleAccount(){
  const modal=document.getElementById("googleModal");
@@ -2654,10 +2757,42 @@ function closeGoogleAccount(){
  document.body.style.overflow=another?"hidden":"";
 }
 function showClientTab(tab){
- const tabs={home:"clientTabHome",track:"clientTabTrack",receipts:"clientTabReceipts",login:"clientTabLogin"};
+ const tabs={orders:"clientTabOrders",returns:"clientTabReturns",coordinates:"clientTabCoordinates",profile:"clientTabProfile"};
+ const allowed=["orders","returns","coordinates","profile","login","track","receipts"];
+ if(tab==="home"||!allowed.includes(tab))tab="orders";
  Object.keys(tabs).forEach(key=>{const b=document.getElementById(tabs[key]);const v=document.getElementById("clientView"+key.charAt(0).toUpperCase()+key.slice(1));if(b){b.classList.toggle("active",key===tab);b.setAttribute("aria-selected",key===tab?"true":"false")}if(v)v.hidden=key!==tab});
- if(tab==="receipts")renderClientOrderReceiptHistory();
+ ["Login","Track","Receipts"].forEach(name=>{const v=document.getElementById("clientView"+name);if(v)v.hidden=tab!==name.toLowerCase()});
+ const loginView=document.getElementById("clientViewLogin");
+ if(loginView)loginView.hidden=tab!=="login";
+ if(tab==="login"){
+   Object.values(tabs).forEach(id=>{const b=document.getElementById(id);if(b){b.classList.remove("active");b.setAttribute("aria-selected","false")}});
+   if(window.setClientAuthView)window.setClientAuthView("login");
+ }
+ if(tab==="orders")renderClientOrderReceiptHistory();
+ if(tab==="coordinates"||tab==="profile")renderClientAccountDetails();
 }
+function renderClientAccountDetails(){
+ const copy=(source,target)=>{const a=document.getElementById(source),b=document.getElementById(target);if(b)b.textContent=a?.textContent?.trim()||"Non renseigné";};
+ copy("clientProfileName","ke224CoordinatesName");
+ copy("clientProfileEmail","ke224CoordinatesEmail");
+ copy("clientProfilePhone","ke224CoordinatesPhone");
+ copy("clientProfileName","ke224ProfileDisplayName");
+ const state=document.getElementById("clientProfileConnectionState");
+ const out=document.getElementById("ke224ProfileDisplayState");
+ if(out)out.textContent=state?.textContent?.trim()||"Vous n’êtes pas encore connecté.";
+ const signout=document.getElementById("ke224ProfileSignOut");
+ const signed=document.getElementById("clientSignedInPanel");
+ if(signout)signout.hidden=!!signed?.hidden;
+}
+function sendClientReturnRequest(event){
+ event.preventDefault();
+ const form=event.currentTarget;
+ if(!form.reportValidity())return;
+ const data=new FormData(form);
+ const message="Bonjour K-Electro 224, je souhaite faire une demande de retour.\nRéférence : "+String(data.get("reference")||"")+"\nArticle : "+String(data.get("product")||"Non précisé")+"\nMotif : "+String(data.get("reason")||"")+"\nDétails : "+String(data.get("details")||"Non précisé");
+ window.open("https://wa.me/224610040507?text="+encodeURIComponent(message),"_blank");
+}
+document.addEventListener("DOMContentLoaded",()=>{renderClientOrderReceiptHistory();renderClientAccountDetails();});
 function sendClientTracking(event){event.preventDefault();const f=new FormData(event.target);const reference=String(f.get("reference")||"").trim();const phone=String(f.get("phone")||"").trim();if(!reference||!phone)return;const message=`Bonjour K-Electro 224, je souhaite suivre ma commande.\nRéférence : ${reference}\nTéléphone : ${phone}`;window.open("https://wa.me/224610040507?text="+encodeURIComponent(message),"_blank")}
 function submitClientEmailLogin(event){
  event.preventDefault();
@@ -2731,7 +2866,11 @@ function showOrderReceiptHistory(){
 function renderClientOrderReceiptHistory(){
  const list=document.getElementById('clientOrderReceiptHistoryList');if(!list)return;
  const history=getOrderHistory();
- list.innerHTML=history.length?history.map((r,index)=>`<div class="history-item"><div><b>${receiptEscape(r.reference)}</b><small>${receiptEscape(r.date)} · ${receiptEscape(r.customer)}</small></div><button type="button" onclick="openClientSavedOrderReceipt(${index})">Consulter</button></div>`).join(''):'<p class="history-empty">Aucun bon enregistré sur cet appareil pour le moment.</p>';
+ const items=history.reduce((n,r)=>n+(Array.isArray(r.items)?r.items.reduce((m,x)=>m+(Number(x.quantity)||0),0):0),0);
+ const count=document.getElementById('ke224OrderCount');if(count)count.textContent=String(history.length);
+ const itemCount=document.getElementById('ke224ItemCount');if(itemCount)itemCount.textContent=String(items);
+ const last=document.getElementById('ke224LastOrder');if(last)last.textContent=history[0]?.date?String(history[0].date).split(" ")[0]:"—";
+ list.innerHTML=history.length?history.map((r,index)=>`<article class="ke224-order-item"><div><strong>${receiptEscape(r.reference)}</strong><small>${receiptEscape(r.date||"Date non précisée")} · ${receiptEscape(r.customer||"Client")}</small><small>${Array.isArray(r.items)?r.items.reduce((n,x)=>n+(Number(x.quantity)||0),0):0} article(s)</small></div><button type="button" onclick="openClientSavedOrderReceipt(${index})">Voir le bon</button></article>`).join(''):'<div class="ke224-order-empty"><strong>Aucune commande enregistrée</strong><p>Vos bons de commande apparaîtront ici après une commande effectuée sur cet appareil.</p><button type="button" onclick="closeGoogleAccount();document.getElementById(\'catalogue\')?.scrollIntoView({behavior:\'smooth\'})">Découvrir la boutique</button></div>';
 }
 function openClientSavedOrderReceipt(index){
  const receipt=getOrderHistory()[index];if(!receipt)return;
@@ -4396,7 +4535,181 @@ html{scroll-padding-top:calc(var(--ke-site-header-height,100px) + 12px)!importan
  background:#dce5f0!important;
 }
 </style>
-\n</body>
+\n
+<style id="ke224-client-modern-ui">
+/* Espace client : interface modernisée, navigation toujours visible */
+#googleModal.modal{
+  padding:clamp(8px,2vw,22px)!important;
+  background:rgba(5,20,42,.68)!important;
+  backdrop-filter:blur(9px)!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+}
+#googleModal .client-panel{
+  width:min(860px,100%)!important;
+  max-width:860px!important;
+  max-height:min(94dvh,980px)!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
+  border:1px solid rgba(220,233,248,.9)!important;
+  border-radius:26px!important;
+  background:#f5f8fc!important;
+  box-shadow:0 30px 100px rgba(0,16,48,.38)!important;
+  scrollbar-width:thin;
+}
+#googleModal .client-panel > .panelhead{
+  position:sticky!important;top:0!important;z-index:60!important;
+  min-height:66px!important;padding:14px 20px!important;
+  background:linear-gradient(115deg,#063b7a 0%,#0756b5 55%,#0785df 100%)!important;
+  box-shadow:0 5px 18px rgba(4,49,105,.16)!important;
+}
+#googleModal .client-panel > .panelhead h2{
+  font-size:clamp(19px,3vw,23px)!important;font-weight:850!important;
+  letter-spacing:-.35px!important;
+}
+#googleModal .client-hero{
+  margin:16px 16px 12px!important;padding:22px!important;
+  border:1px solid #d8e8fb!important;border-radius:20px!important;
+  background:linear-gradient(135deg,#eaf4ff 0%,#fff 68%,#f4f9ff 100%)!important;
+  box-shadow:0 8px 24px rgba(15,75,140,.06)!important;
+}
+#googleModal .client-hero .eyebrow{
+  color:#0756b5!important;font-size:11px!important;font-weight:850!important;
+  letter-spacing:1.25px!important;text-transform:uppercase!important;
+}
+#googleModal .client-hero h3{
+  margin:7px 0 6px!important;color:#122c4b!important;
+  font-size:clamp(21px,3.3vw,29px)!important;line-height:1.18!important;
+  letter-spacing:-.7px!important;
+}
+#googleModal .client-hero p{
+  max-width:620px!important;margin:0!important;color:#5b6f86!important;
+  font-size:14px!important;line-height:1.55!important;
+}
+#googleModal .client-login-cta{
+  width:auto!important;min-width:min(100%,290px)!important;
+  min-height:48px!important;margin-top:16px!important;padding:12px 20px!important;
+  border-radius:13px!important;font-size:14px!important;
+  box-shadow:0 8px 20px rgba(7,86,181,.2)!important;
+}
+#googleModal .client-tabs.ke224-account-tabs{
+  position:sticky!important;top:66px!important;z-index:50!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:9px!important;margin:0!important;padding:12px 16px!important;
+  background:rgba(255,255,255,.96)!important;
+  border-top:1px solid #e8eef6!important;border-bottom:1px solid #e4ebf4!important;
+  box-shadow:0 6px 16px rgba(17,45,79,.05)!important;
+}
+#googleModal .client-tab{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;min-height:48px!important;padding:10px 9px!important;
+  border:1px solid #dce6f1!important;border-radius:13px!important;
+  background:#fff!important;color:#40566f!important;
+  font-size:13px!important;font-weight:750!important;line-height:1.2!important;
+  white-space:normal!important;box-shadow:none!important;
+  transition:background .18s,border-color .18s,transform .18s!important;
+}
+#googleModal .client-tab.active{
+  color:#fff!important;border-color:#0756b5!important;
+  background:linear-gradient(110deg,#0756b5,#0785df)!important;
+  box-shadow:0 6px 15px rgba(7,86,181,.18)!important;
+}
+#googleModal .client-tab:active{transform:scale(.98)!important}
+#googleModal .client-view{
+  padding:16px!important;background:#f5f8fc!important;
+}
+#googleModal .client-view > .client-card{
+  margin:0 0 14px!important;padding:clamp(15px,2.4vw,22px)!important;
+  border:1px solid #e2eaf3!important;border-radius:18px!important;
+  background:#fff!important;box-shadow:0 7px 22px rgba(20,50,85,.045)!important;
+}
+#googleModal .ke224-account-welcome{
+  background:linear-gradient(135deg,#fff 0%,#f2f8ff 100%)!important;
+  border-color:#d8e8fb!important;
+}
+#googleModal .ke224-account-stats{
+  gap:10px!important;margin-top:16px!important;
+}
+#googleModal .ke224-account-stats > div{
+  min-width:0!important;padding:13px 10px!important;
+  border:1px solid #e1ebf6!important;border-radius:13px!important;
+  background:#fff!important;
+}
+#googleModal .ke224-account-quicklinks{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;margin:0 0 14px!important;
+}
+#googleModal .ke224-account-quicklinks button{
+  min-height:58px!important;padding:12px!important;
+  border:1px solid #dce7f3!important;border-radius:14px!important;
+  background:#fff!important;box-shadow:0 5px 15px rgba(20,50,85,.04)!important;
+}
+#googleModal .client-auth-card{
+  padding:clamp(16px,3vw,28px)!important;border:1px solid #e0eaf4!important;
+  border-radius:20px!important;background:#fff!important;
+  box-shadow:0 8px 26px rgba(20,50,85,.06)!important;
+}
+#googleModal .client-auth-heading{text-align:left!important;margin-bottom:18px!important}
+#googleModal .client-auth-heading h4{
+  margin:5px 0 7px!important;color:#173553!important;
+  font-size:clamp(21px,3vw,27px)!important;letter-spacing:-.5px!important;
+}
+#googleModal .client-auth-heading p{color:#66788b!important;font-size:14px!important}
+#googleModal .client-auth-divider{margin:18px 0!important}
+#googleModal .client-auth-provider{
+  min-height:52px!important;margin:9px 0!important;
+  border:1px solid #dce6f0!important;border-radius:13px!important;
+  background:#fff!important;box-shadow:0 4px 14px rgba(15,45,80,.04)!important;
+}
+#googleModal .client-note{
+  border-radius:13px!important;padding:13px 15px!important;
+  background:#f1f6fc!important;border:1px solid #dce8f5!important;
+  color:#52677e!important;font-size:13px!important;line-height:1.55!important;
+}
+#googleModal .client-signed-in{
+  border-radius:18px!important;padding:17px!important;
+  background:linear-gradient(145deg,#effaf3,#fff)!important;
+  border:1px solid #cfe8d7!important;
+}
+#googleModal [hidden]{display:none!important}
+@media(max-width:620px){
+  #googleModal.modal{padding:7px!important}
+  #googleModal .client-panel{
+    width:100%!important;max-width:none!important;
+    max-height:94dvh!important;border-radius:20px!important;
+  }
+  #googleModal .client-panel > .panelhead{min-height:58px!important;padding:11px 15px!important}
+  #googleModal .client-tabs.ke224-account-tabs{
+    top:58px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;padding:10px 11px!important;
+  }
+  #googleModal .client-tab{min-height:44px!important;font-size:12px!important;padding:9px 7px!important}
+  #googleModal .client-hero{margin:11px 11px 9px!important;padding:17px!important}
+  #googleModal .client-login-cta{width:100%!important;min-width:0!important}
+  #googleModal .client-view{padding:11px!important}
+  #googleModal .ke224-account-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:370px){
+  #googleModal .client-tabs.ke224-account-tabs{gap:5px!important;padding:8px!important}
+  #googleModal .client-tab{font-size:11px!important;min-height:42px!important}
+  #googleModal .ke224-account-quicklinks{grid-template-columns:1fr!important}
+}
+</style>
+
+<style id="ke224-client-blank-screen-fix">
+#googleModal.show .client-panel{display:block!important;visibility:visible!important;opacity:1!important}
+#googleModal.show .client-panel > .panelhead,
+#googleModal.show .client-hero,
+#googleModal.show .client-tabs{visibility:visible!important}
+#googleModal.show #clientViewOrders:not([hidden]),
+#googleModal.show #clientViewReturns:not([hidden]),
+#googleModal.show #clientViewCoordinates:not([hidden]),
+#googleModal.show #clientViewProfile:not([hidden]),
+#googleModal.show #clientViewLogin:not([hidden]),
+#googleModal.show #clientViewTrack:not([hidden]),
+#googleModal.show #clientViewReceipts:not([hidden]){display:block!important;visibility:visible!important;min-height:120px}
+#googleModal [hidden]{display:none!important}
+</style>
+</body>
 <style id="ke-client-create-account-visible">
 #googleModal .client-auth-secondary{width:100%;min-height:46px;margin-top:9px;padding:11px 14px;border:1px solid #0756b5;border-radius:10px;background:#fff;color:#0756b5;font-weight:800;cursor:pointer}
 #googleModal .client-auth-secondary:hover{background:#eef6ff}
@@ -4567,7 +4880,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged,
-  GoogleAuthProvider, OAuthProvider, signInWithRedirect, getRedirectResult
+  GoogleAuthProvider, OAuthProvider, signInWithPopup
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -4608,39 +4921,6 @@ function setAuthLoading(active, message = "Veuillez patienter…") {
   document.body.style.overflow = active ? "hidden" : "";
 }
 
-
-let socialRedirectInProgress = false;
-
-function getSocialProvider(providerName) {
-  if (providerName === "google") return new GoogleAuthProvider();
-  const apple = new OAuthProvider("apple.com");
-  apple.addScope("email");
-  apple.addScope("name");
-  return apple;
-}
-
-async function startSocialSignIn(providerName) {
-  if (socialRedirectInProgress) return;
-  const button = byId(providerName === "google" ? "clientGoogleSignIn" : "clientAppleSignIn");
-  const label = providerName === "google" ? "Google" : "Apple";
-  if (button) button.disabled = true;
-  socialRedirectInProgress = true;
-  setAuthLoading(true, "Connexion sécurisée avec " + label + "…");
-  try {
-    const provider = getSocialProvider(providerName);
-    // La redirection est plus fiable que les fenêtres popup sur les navigateurs mobiles.
-    await signInWithRedirect(auth, provider);
-  } catch (error) {
-    socialRedirectInProgress = false;
-    setAuthLoading(false);
-    authStatus(authError(error), true);
-    if (button) button.disabled = false;
-  }
-}
-
-byId("clientGoogleSignIn")?.addEventListener("click", () => startSocialSignIn("google"));
-byId("clientAppleSignIn")?.addEventListener("click", () => startSocialSignIn("apple"));
-
 function authStatus(message, isError=false) {
   const node = byId("clientAuthStatus");
   if (!node) return;
@@ -4656,15 +4936,67 @@ function authError(error) {
     "auth/too-many-requests": "Trop de tentatives. Réessayez plus tard.",
     "auth/network-request-failed": "Connexion Internet indisponible. Vérifiez votre réseau.",
     "auth/operation-not-allowed": "Activez la connexion E-mail/Mot de passe dans Firebase.",
-    "auth/unauthorized-domain": "Ajoutez abdelkarimbit.github.io aux domaines autorisés de Firebase.",
-    "auth/account-exists-with-different-credential": "Cette adresse e-mail est déjà associée à une autre méthode de connexion. Connectez-vous avec votre méthode habituelle.",
-    "auth/popup-blocked": "La fenêtre de connexion a été bloquée. Réessayez ou autorisez les fenêtres de connexion.",
-    "auth/popup-closed-by-user": "La fenêtre de connexion a été fermée avant la fin.",
-    "auth/cancelled-popup-request": "Une autre tentative de connexion est déjà en cours.",
-    "auth/invalid-oauth-provider": "Le fournisseur OAuth n'est pas correctement configuré dans Firebase."
+    "auth/unauthorized-domain": "Ajoutez abdelkarimbit.github.io aux domaines autorisés de Firebase."
   };
   return map[error?.code] || "Une erreur est survenue. Vérifiez votre connexion et les paramètres Firebase.";
 }
+
+window.signInWithProvider = async function(providerName) {
+  const status = byId("clientAuthStatus");
+  const googleButton = byId("clientGoogleSignIn");
+  const appleButton = byId("clientAppleSignIn");
+  [googleButton, appleButton].forEach(button => { if (button) button.disabled = true; });
+  setAuthLoading(true, "Connexion sécurisée avec " + (providerName === "google" ? "Google" : "Apple") + "…");
+  try {
+    let provider;
+    if (providerName === "google") {
+      provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+    } else if (providerName === "apple") {
+      provider = new OAuthProvider("apple.com");
+      provider.addScope("email");
+      provider.addScope("name");
+    } else {
+      throw new Error("Fournisseur de connexion non reconnu.");
+    }
+    const result = await signInWithPopup(auth, provider);
+    if (status) status.textContent = "Connexion réussie.";
+    if (result.user) {
+      const saved = {};
+      try {
+        const previous = JSON.parse(localStorage.getItem("ke224_profile_" + result.user.uid) || "{}");
+        Object.assign(saved, previous);
+        saved.name = result.user.displayName || saved.name || "";
+        saved.email = result.user.email || saved.email || "";
+        localStorage.setItem("ke224_profile_" + result.user.uid, JSON.stringify(saved));
+      } catch (_) {}
+      showClientTab("orders");
+    }
+  } catch (error) {
+    const code = error?.code || "";
+    let message = authError(error);
+    if (code === "auth/operation-not-allowed") {
+      message = "Ce mode de connexion n’est pas activé dans Firebase Authentication.";
+    } else if (code === "auth/unauthorized-domain") {
+      message = "Ce domaine n’est pas autorisé dans Firebase. Ajoutez abdelkarimbit.github.io dans Authentication > Paramètres > Domaines autorisés.";
+    } else if (code === "auth/account-exists-with-different-credential") {
+      message = "Un compte existe déjà avec cette adresse e-mail. Connectez-vous avec la méthode déjà utilisée.";
+    } else if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user") {
+      message = "La fenêtre de connexion a été bloquée ou fermée. Autorisez les fenêtres pop-up puis réessayez.";
+    } else if (code === "auth/invalid-oauth-client-id" || code === "auth/invalid-credential") {
+      message = "La configuration OAuth du fournisseur est incomplète. Vérifiez les identifiants et l’URL de retour dans Firebase.";
+    }
+    if (status) {
+      status.textContent = message;
+      status.style.color = "#b42318";
+    } else {
+      alert(message);
+    }
+  } finally {
+    setAuthLoading(false);
+    [googleButton, appleButton].forEach(button => { if (button) button.disabled = false; });
+  }
+};
 
 window.submitClientEmailLogin = async function(event) {
   event.preventDefault();
@@ -4700,6 +5032,7 @@ function setClientAuthView(view) {
   const status = byId(view === "register" ? "clientRegisterStatus" : "clientAuthStatus");
   if (status) status.textContent = "";
 }
+window.setClientAuthView = setClientAuthView;
 byId("clientCreateAccount")?.addEventListener("click", () => {
   const email = byId("clientLoginEmail")?.value.trim();
   if (email && byId("clientRegisterEmail")) byId("clientRegisterEmail").value = email;
@@ -4811,26 +5144,6 @@ byId("clientSignOut")?.addEventListener("click", async () => {
   }
 });
 
-
-(async function handleSocialRedirectReturn() {
-  try {
-    const result = await getRedirectResult(auth);
-    if (result && result.user) {
-      authStatus("Connexion réussie avec votre compte " +
-        (result.providerId === "apple.com" ? "Apple." : "Google."));
-    }
-  } catch (error) {
-    authStatus(authError(error), true);
-  } finally {
-    socialRedirectInProgress = false;
-    setAuthLoading(false);
-    const googleButton = byId("clientGoogleSignIn");
-    const appleButton = byId("clientAppleSignIn");
-    if (googleButton) googleButton.disabled = false;
-    if (appleButton) appleButton.disabled = false;
-  }
-})();
-
 onAuthStateChanged(auth, user => {
   const signed = byId("clientSignedInPanel");
   const login = byId("clientEmailLoginForm");
@@ -4860,6 +5173,7 @@ onAuthStateChanged(auth, user => {
     if (byId("clientSignedInText")) byId("clientSignedInText").textContent = user.emailVerified
       ? "Votre profil est ouvert. Vous êtes connecté à votre espace client."
       : "Votre profil est ouvert. Pensez à vérifier votre adresse e-mail pour sécuriser votre compte.";
+    renderClientAccountDetails();
   } else {
     if (signed) signed.hidden = true;
     if (socialDivider) socialDivider.hidden = false;
@@ -5280,4 +5594,92 @@ footer { width:100%; }
   header .google-account span { white-space:nowrap !important; }
 }
 
+</style>
+
+
+<style id="ke224-personal-dashboard-contrast-final">
+/* Tableau de bord client : contraste renforcé et hiérarchie lisible */
+#googleModal .ke224-account-welcome{
+  background:linear-gradient(145deg,#f7fbff 0%,#eaf3ff 100%)!important;
+  color:#173553!important;
+  border:1px solid #d6e5f5!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 24px rgba(18,58,99,.07)!important;
+  min-height:0!important;
+}
+#googleModal .ke224-account-welcome .ke224-account-kicker{
+  color:#0756b5!important;
+  font-size:11px!important;
+  letter-spacing:1.25px!important;
+  font-weight:900!important;
+}
+#googleModal .ke224-account-welcome .ke224-welcome-top h4{
+  color:#173553!important;
+  font-size:clamp(19px,4vw,23px)!important;
+  line-height:1.3!important;
+  margin:5px 0 8px!important;
+}
+#googleModal .ke224-account-welcome .ke224-welcome-top p{
+  color:#526b84!important;
+  opacity:1!important;
+  font-size:14px!important;
+  line-height:1.55!important;
+}
+#googleModal .ke224-account-welcome .ke224-welcome-icon{
+  background:#dcecff!important;
+  color:#0756b5!important;
+  border:1px solid #c7ddf7!important;
+  width:46px!important;height:46px!important;
+}
+#googleModal .ke224-account-welcome .ke224-account-stats{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:9px!important;
+  margin-top:18px!important;
+}
+#googleModal .ke224-account-welcome .ke224-account-stats > div{
+  min-width:0!important;
+  min-height:76px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  padding:12px 10px!important;
+  border:1px solid #dbe7f4!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  color:#173553!important;
+  box-shadow:0 3px 10px rgba(20,55,90,.035)!important;
+}
+#googleModal .ke224-account-welcome .ke224-account-stats strong{
+  display:block!important;
+  color:#0756b5!important;
+  font-size:clamp(17px,4vw,21px)!important;
+  line-height:1.2!important;
+  font-weight:900!important;
+  overflow-wrap:anywhere!important;
+}
+#googleModal .ke224-account-welcome .ke224-account-stats span{
+  display:block!important;
+  color:#5e7185!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+  margin-top:5px!important;
+  font-weight:700!important;
+}
+#googleModal .ke224-account-view .client-card h4{
+  color:#173553!important;
+}
+#googleModal .ke224-account-view .client-card p{
+  color:#63778b!important;
+}
+@media(max-width:430px){
+  #googleModal .ke224-account-welcome{padding:17px!important}
+  #googleModal .ke224-account-welcome .ke224-account-stats{gap:7px!important}
+  #googleModal .ke224-account-welcome .ke224-account-stats > div{
+    min-height:72px!important;padding:10px 7px!important
+  }
+  #googleModal .ke224-account-welcome .ke224-account-stats span{
+    font-size:10px!important
+  }
+}
 </style>
